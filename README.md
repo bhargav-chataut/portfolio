@@ -52,4 +52,26 @@ Ground-up rebuild on the `portfolio-v2` branch. The original portfolio remains p
 
 ## Development and Deployment
 
-Setup instructions, development commands and deployment procedures will be documented once the technical foundation has been implemented and verified.
+Use Node.js 22.23.4 or newer (a supported even-numbered release) and npm 9.6.5 or newer. If using nvm, run `nvm install` and `nvm use` from this directory to use `.nvmrc`.
+
+Run commands from the repository directory containing `package.json`:
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the local URL printed by Astro, normally http://localhost:4321. Astro runs the server in the background; stop it with `npm run dev -- stop` (or `npm run preview -- stop` for the preview server).
+
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Start the local development server with live reload |
+| `npm run check` | Check Astro templates and TypeScript |
+| `npm run build` | Run type checks and generate the static site in `dist/` |
+| `npm run preview` | Serve the production build locally; run `build` first |
+
+Milestone 1 provides a minimal page and the approved directory structure. Empty directories are retained with `.gitkeep` files. The CSS files are reserved for Milestone 2; no design foundation has been implemented yet. There is no application logic requiring unit tests at this stage.
+
+Astro is the only application dependency. `@astrojs/check` and TypeScript provide development-time validation; the compiler stays within the checker's supported TypeScript major versions. Generated output, dependencies and local environment files are ignored by Git.
+
+Deployment procedures will be documented in the deployment milestone. No hosting or backend setup is required for local development.
