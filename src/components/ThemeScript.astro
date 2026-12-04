@@ -1,0 +1,39 @@
+<!-- Runs before first paint to apply a saved preference without a palette flash. -->
+<script is:inline>
+  (() => {
+    const key = 'portfolio-theme';
+    const system = window.matchMedia('(prefers-color-scheme: dark)');
+    const valid = value => value === 'light' || value === 'dark' ? value : 'system';
+    let preference = 'system';
+    try { preference = valid(localStorage.getItem(key)); }
+    catch { /* Blocked storage: keep a working in-memory preference. */ }
+    const apply = () => {
+      document.documentElement.dataset.theme = preference === 'system'
+        ? (system.matches ? 'dark' : 'light') : preference;
+      const select = document.querySelector('#theme');
+      if (select) select.value = preference;
+    };
+    apply();
+    system.addEventListener('change', apply);
+    window.addEventListener('storage', event => {
+      if (event.key === key || event.key === null) {
+        preference = valid(event.newValue);
+        apply();
+      }
+    });
+    document.addEventListener('DOMContentLoaded', () => {
+      const select = document.querySelector('#theme');
+      if (!select) return;
+      select.value = preference;
+      select.closest('[data-theme-control]').hidden = false;
+      select.addEventListener('change', () => {
+        preference = valid(select.value);
+        apply();
+        try {
+          if (preference === 'system') localStorage.removeItem(key);
+          else localStorage.setItem(key, preference);
+        } catch { /* Switching works for this page when persistence is unavailable. */ }
+      });
+    });
+  })();
+</script>
