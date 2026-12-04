@@ -10,8 +10,13 @@
     const apply = () => {
       document.documentElement.dataset.theme = preference === 'system'
         ? (system.matches ? 'dark' : 'light') : preference;
-      const select = document.querySelector('#theme');
-      if (select) select.value = preference;
+      const button = document.querySelector('#theme');
+      if (button) {
+        const label = document.documentElement.dataset.theme === 'dark'
+          ? 'Switch to light theme' : 'Switch to dark theme';
+        button.setAttribute('aria-label', label);
+        button.setAttribute('title', label);
+      }
     };
     apply();
     system.addEventListener('change', apply);
@@ -22,17 +27,15 @@
       }
     });
     document.addEventListener('DOMContentLoaded', () => {
-      const select = document.querySelector('#theme');
-      if (!select) return;
-      select.value = preference;
-      select.closest('[data-theme-control]').hidden = false;
-      select.addEventListener('change', () => {
-        preference = valid(select.value);
+      const button = document.querySelector('#theme');
+      if (!button) return;
+      apply();
+      button.hidden = false;
+      button.addEventListener('click', () => {
+        preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
         apply();
-        try {
-          if (preference === 'system') localStorage.removeItem(key);
-          else localStorage.setItem(key, preference);
-        } catch { /* Switching works for this page when persistence is unavailable. */ }
+        try { localStorage.setItem(key, preference); }
+        catch { /* Switching works for this page when persistence is unavailable. */ }
       });
     });
   })();

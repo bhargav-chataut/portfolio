@@ -11,7 +11,7 @@ test('system themes, responsive layout, contrast and screenshots', async ({ page
     const response = await page.goto('/');
     expect(response?.status()).toBe(200);
     await expect(theme(page)).toHaveAttribute('data-theme', colorScheme);
-    await expect(page.getByLabel('Appearance')).toHaveValue('system');
+    await expect(page.locator('#theme')).toHaveAttribute('aria-label', colorScheme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
     const columns = await page.locator('.hero').evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length);
     expect(columns).toBe(info.project.name === 'desktop' ? 2 : 1);
@@ -41,42 +41,44 @@ test('system themes, responsive layout, contrast and screenshots', async ({ page
   expect(errors).toEqual([]);
 });
 
-test('manual selection persists, overrides system and can return to system', async ({ page }) => {
+test('device changes are followed until a click; choice persists and overrides system', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/');
-  await page.getByLabel('Appearance').selectOption('dark');
+  await page.emulateMedia({ colorScheme: 'dark' });
   await expect(theme(page)).toHaveAttribute('data-theme', 'dark');
+  await page.getByRole('button', { name: 'Switch to light theme' }).click();
+  await expect(theme(page)).toHaveAttribute('data-theme', 'light');
+  expect(await page.evaluate(() => localStorage.getItem('portfolio-theme'))).toBe('light');
   await page.reload();
-  await expect(page.getByLabel('Appearance')).toHaveValue('dark');
-  await expect(theme(page)).toHaveAttribute('data-theme', 'dark');
-  await page.getByLabel('Appearance').selectOption('light');
+  await expect(theme(page)).toHaveAttribute('data-theme', 'light');
+  await page.emulateMedia({ colorScheme: 'light' });
   await page.emulateMedia({ colorScheme: 'dark' });
   await expect(theme(page)).toHaveAttribute('data-theme', 'light');
-  await page.getByLabel('Appearance').selectOption('system');
+  await page.getByRole('button', { name: 'Switch to dark theme' }).click();
+  await page.reload();
   await expect(theme(page)).toHaveAttribute('data-theme', 'dark');
-  expect(await page.evaluate(() => localStorage.getItem('portfolio-theme'))).toBeNull();
-  await page.emulateMedia({ colorScheme: 'light' });
-  await expect(theme(page)).toHaveAttribute('data-theme', 'light');
 });
 
 test('preferences synchronize between tabs', async ({ page, context }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/');
   const other = await context.newPage();
   await other.goto('/');
-  await page.getByLabel('Appearance').selectOption('dark');
-  await expect(other.getByLabel('Appearance')).toHaveValue('dark');
-  await page.getByLabel('Appearance').selectOption('system');
-  await expect(other.getByLabel('Appearance')).toHaveValue('system');
+  await page.locator('#theme').click();
+  await expect(other.locator('#theme')).toHaveAttribute('aria-label', 'Switch to light theme');
+  await page.locator('#theme').click();
+  await expect(other.locator('#theme')).toHaveAttribute('aria-label', 'Switch to dark theme');
 });
 
 test('blocked storage still allows switching', async ({ page }) => {
   await page.addInitScript(() => {
     Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('Blocked', 'SecurityError'); } });
   });
+  await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/');
-  await page.getByLabel('Appearance').selectOption('dark');
+  await page.locator('#theme').click();
   await expect(theme(page)).toHaveAttribute('data-theme', 'dark');
-  await page.getByLabel('Appearance').selectOption('light');
+  await page.locator('#theme').click();
   await expect(theme(page)).toHaveAttribute('data-theme', 'light');
 });
 
@@ -85,23 +87,28 @@ test('invalid saved preference falls back to system', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.goto('/');
   await expect(theme(page)).toHaveAttribute('data-theme', 'dark');
-  await expect(page.getByLabel('Appearance')).toHaveValue('system');
+  await expect(page.locator('#theme')).toHaveAttribute('aria-label', 'Switch to light theme');
 });
 
 test('keyboard focus, skip link and reduced motion', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'light' });
   await page.goto('/');
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.locator('main')).toBeFocused();
-  await page.getByLabel('Appearance').focus();
-  expect(await page.getByLabel('Appearance').evaluate(el => getComputedStyle(el).outlineWidth)).toBe('3px');
-  await page.keyboard.press('Home');
-  await page.keyboard.press('ArrowDown');
+  await page.locator('#theme').focus();
+  expect(await page.locator('#theme').evaluate(el => getComputedStyle(el).outlineWidth)).toBe('3px');
   await page.keyboard.press('Enter');
-  await expect(page.getByLabel('Appearance')).toHaveValue('light');
-  expect(await page.locator('.button').first().evaluate(el => getComputedStyle(el).transitionDuration)).toBe('0s');
+  await expect(theme(page)).toHaveAttribute('data-theme', 'dark');
+  await page.keyboard.press('Space');
+  await expect(theme(page)).toHaveAttribute('data-theme', 'light');
+  for (const selector of ['.theme-icon', '.sun-disc', '.moon-cutout', '.sun-rays', '.work-arrow']) {
+    expect(await page.locator(selector).evaluate(el => getComputedStyle(el).transitionDuration)).toBe('0s');
+  }
+  expect(await page.locator('html').evaluate(el => getComputedStyle(el).scrollBehavior)).toBe('auto');
+  await page.getByRole('link', { name: 'View work' }).hover();
+  await expect(page.locator('.work-arrow')).toHaveCSS('transform', 'none');
 });
 
 test('no JavaScript still renders system dark theme and hides inactive control', async ({ browser }) => {
@@ -109,7 +116,7 @@ test('no JavaScript still renders system dark theme and hides inactive control',
   const page = await context.newPage();
   await page.goto('http://127.0.0.1:4322');
   await expect(page.locator('h1')).toBeVisible();
-  await expect(page.getByLabel('Appearance')).toBeHidden();
+  await expect(page.locator('#theme')).toBeHidden();
   await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(17, 17, 19)');
   await context.close();
 });
@@ -119,4 +126,40 @@ test('narrow viewport and enlarged text reflow without overflow', async ({ page 
   await page.goto('/');
   await page.addStyleTag({ content: 'html { font-size: 200%; }' });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+});
+
+test('theme icon transforms smoothly and stays within its target', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'no-preference' });
+  await page.goto('/');
+  const button = page.getByRole('button', { name: 'Switch to dark theme' });
+  const before = (await button.boundingBox())!;
+  expect(before.width).toBeGreaterThanOrEqual(44);
+  expect(before.height).toBeGreaterThanOrEqual(44);
+  await button.click();
+  await expect(page.locator('.sun-rays')).toHaveCSS('opacity', '0');
+  await expect(page.locator('.sun-disc')).toHaveCSS('transform', 'matrix(1.6, 0, 0, 1.6, 0, 0)');
+  expect(await page.locator('.theme-icon').evaluate(el => getComputedStyle(el).transitionDuration)).toBe('0.24s');
+  expect(await page.locator('#theme').boundingBox()).toEqual(before);
+  await page.getByRole('button', { name: 'Switch to light theme' }).click();
+  await expect(page.locator('.sun-rays')).toHaveCSS('opacity', '1');
+  await expect(page.locator('.sun-disc')).toHaveCSS('transform', 'none');
+});
+
+test('View work arrow moves 3px on hover and scrolls to Projects', async ({ page }, info) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  const cta = page.getByRole('link', { name: 'View work', exact: true });
+  await expect(cta.locator('svg')).toHaveAttribute('aria-hidden', 'true');
+  expect(await page.locator('html').evaluate(el => getComputedStyle(el).scrollBehavior)).toBe('smooth');
+  if (info.project.name === 'desktop') {
+    await cta.hover();
+    await expect(page.locator('.work-arrow')).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 3)');
+  }
+  await cta.click();
+  await expect(page).toHaveURL(/#projects$/);
+  await expect.poll(async () => {
+    const heading = (await page.getByRole('heading', { name: 'Projects', exact: true }).boundingBox())!;
+    const header = (await page.locator('.site-header').boundingBox())!;
+    return heading.y >= header.height && heading.y < header.height + 160;
+  }).toBe(true);
 });
