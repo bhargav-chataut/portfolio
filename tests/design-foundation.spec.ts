@@ -13,7 +13,7 @@ test('system themes, responsive layout, contrast and screenshots', async ({ page
     await expect(theme(page)).toHaveAttribute('data-theme', colorScheme);
     await expect(page.getByLabel('Appearance')).toHaveValue('system');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
-    const columns = await page.locator('.grid').evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length);
+    const columns = await page.locator('.hero').evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length);
     expect(columns).toBe(info.project.name === 'desktop' ? 2 : 1);
     const ratios = await page.evaluate(() => {
       const luminance = (color: string) => {
@@ -29,11 +29,11 @@ test('system themes, responsive layout, contrast and screenshots', async ({ page
       };
       const body = getComputedStyle(document.body);
       const muted = getComputedStyle(document.querySelector('.muted')!);
-      const panel = getComputedStyle(document.querySelector('.panel')!);
+      const panel = getComputedStyle(document.querySelector('.portrait-placeholder')!);
       const button = getComputedStyle(document.querySelector('.button-primary')!);
-      const link = getComputedStyle(document.querySelector('a[href="#space-title"]')!);
+      const link = getComputedStyle(document.querySelector('.hero-links a[href="#contact"]')!);
       return [ratio(body.color, body.backgroundColor), ratio(muted.color, body.backgroundColor),
-        ratio(muted.color, panel.backgroundColor), ratio(button.color, button.backgroundColor), ratio(link.color, panel.backgroundColor)];
+        ratio(muted.color, panel.backgroundColor), ratio(button.color, button.backgroundColor), ratio(link.color, body.backgroundColor)];
     });
     for (const ratio of ratios) expect(ratio).toBeGreaterThanOrEqual(4.5);
     await page.screenshot({ path: `test-results/screenshots/${info.project.name}-${colorScheme}.png`, fullPage: true });

@@ -80,7 +80,7 @@ Open the local URL printed by Astro, normally http://localhost:4321. Astro runs 
 | `npm run preview` | Serve the production build locally; run `build` first |
 | `npm test` | Run desktop/mobile Chromium checks against preview on port 4322 |
 
-Milestone 1 provides the approved directory structure. Empty directories are retained with `.gitkeep` files. Milestone 2 adds centralized native CSS tokens, typography, spacing, responsive layouts, accessible focus, reduced-motion support and persistent system/light/dark appearance. The root page is a temporary, noindex design specimen, not final portfolio content. System fonts require no downloads. JavaScript is limited to theme behavior; without it, system-aware CSS still renders the page.
+Milestone 1 provides the approved directory structure. Empty directories are retained with `.gitkeep` files. Milestone 2 adds centralized native CSS tokens, typography, spacing, responsive layouts, accessible focus, reduced-motion support and persistent system/light/dark appearance. Milestone 3 replaces the root specimen with sticky desktop/mobile navigation and an introduction layout. Name, introduction, professional focus and the actual portrait are awaiting owner input; the homepage remains noindex. Projects, Experience, Writing and Contact are anchor destinations only, with later content milestones unimplemented. System fonts require no downloads. JavaScript handles theme and navigation enhancements; without it, system-aware CSS and visible navigation links remain available.
 
 Astro is the only application dependency. `@astrojs/check` and TypeScript provide development-time validation; the compiler stays within the checker's supported TypeScript major versions. Playwright is a development-only dependency for theme, accessibility and responsive regression checks. Generated output, dependencies and local environment files are ignored by Git.
 
@@ -94,6 +94,6 @@ npm test
 npm run preview -- stop
 ```
 
-Tests capture full-page light/dark desktop/mobile screenshots under ignored `test-results/screenshots/`. The suite covers persistence, system changes, cross-tab updates, unavailable storage, invalid stored preferences, no-JavaScript rendering, keyboard focus, reduced motion, contrast and narrow layouts with enlarged text. Mobile uses Chromium emulation; this does not replace physical-device or Safari testing.
+Tests capture full-page light/dark desktop/mobile screenshots under ignored `test-results/screenshots/`. The suite covers persistence, system changes, cross-tab updates, unavailable storage, invalid stored preferences, no-JavaScript rendering, keyboard focus, reduced motion, contrast and narrow layouts with enlarged text. Navigation checks cover anchors clearing the sticky header, active sections, mobile menu keyboard/Escape behavior, resizing, no-JavaScript links and desktop hero proportions. Mobile uses Chromium emulation; this does not replace physical-device or Safari testing.
 
 Deployment procedures will be documented in the deployment milestone. No hosting or backend setup is required for local development.

@@ -1,99 +1,36 @@
 ---
 import '../styles/global.css';
 import ThemeScript from '../components/ThemeScript.astro';
-import ThemeControl from '../components/ThemeControl.astro';
-
-const colors = ['Background', 'Surface', 'Muted surface', 'Text', 'Muted', 'Accent'];
-const spaces = [1, 2, 3, 4, 6, 8, 12, 16, 24];
+import Navigation from '../components/Navigation.astro';
+import Introduction from '../components/Introduction.astro';
+const sections = ['Projects', 'Experience', 'Writing', 'Contact'];
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Temporary visual review of the portfolio design foundation." />
+    <meta name="description" content="Personal portfolio — introduction and work." />
     <meta name="robots" content="noindex" />
-    <title>Design foundation · Personal Portfolio</title>
+    <title>Personal Portfolio</title>
     <ThemeScript />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="container specimen-header">
-      <span class="specimen-name">Portfolio <span class="muted">/ Design foundation</span></span>
-      <ThemeControl />
-    </header>
+    <Navigation />
     <main id="main" class="container" tabindex="-1">
-      <section class="specimen-intro stack" aria-labelledby="title">
-        <p class="annotation">Milestone 2 · Visual test page</p>
-        <h1 id="title">Clarity in every detail.</h1>
-        <p class="lead muted reading">A quiet foundation for ideas and work. Clear typography, deliberate spacing, and a little room to breathe.</p>
-        <p class="muted reading">This temporary page demonstrates the design system. It is not the portfolio’s final introduction or content.</p>
-      </section>
-      <section class="section stack" aria-labelledby="type-title">
-        <div class="section-heading"><h2 id="type-title">Typography</h2><span class="annotation">System sans / Monospace</span></div>
-        <div class="grid">
-          <div class="panel stack">
-            <p class="annotation">Display</p>
-            <p class="display">Less, with purpose.</p>
-            <p class="lead muted">A clear hierarchy. A comfortable rhythm.</p>
-          </div>
-          <div class="panel stack reading">
-            <h3>Made for reading</h3>
-            <p>Good typography lets the content lead. A familiar system font keeps the page fast and gives each device a natural reading experience.</p>
-            <p class="muted">Secondary text stays readable in both appearances. Paragraphs have a measured width, and headings scale with the viewport.</p>
-            <p class="annotation">const principle = 'Keep it simple';</p>
-          </div>
-        </div>
-      </section>
-      <section class="section stack" aria-labelledby="palette-title">
-        <div class="section-heading"><h2 id="palette-title">Color & surface</h2><span class="annotation">Neutral tones. One accent.</span></div>
-        <div class="swatches">
-          {colors.map((name, index) => <div class="swatch-item"><div class={`swatch swatch-${index}`} aria-hidden="true"></div><p>{name}</p></div>)}
-        </div>
-        <p class="muted reading">Change the appearance above to compare palettes. System follows your device; Light and Dark stay selected when you return.</p>
-      </section>
-      <section class="section stack" aria-labelledby="space-title">
-        <div class="section-heading"><h2 id="space-title">Space & rhythm</h2><span class="annotation">A consistent 4px base</span></div>
-        <div class="panel spacing-list">
-          {spaces.map(space => <div class="space-row"><code>{space * 4}px</code><div class="space-bar" style={`width: var(--space-${space})`} aria-hidden="true"></div></div>)}
-        </div>
-      </section>
-      <section class="section stack" aria-labelledby="interaction-title">
-        <div class="section-heading"><h2 id="interaction-title">Simple interactions</h2><span class="annotation">Keyboard friendly</span></div>
-        <div class="panel stack">
-          <h3>Focus on what matters</h3>
-          <p class="muted reading">Use Tab to inspect focus rings, or choose an appearance with the keyboard. Controls have generous targets; motion respects your device preferences.</p>
-          <div class="cluster">
-            <a class="button button-primary" href="#type-title">Review typography</a>
-            <a class="button" href="#palette-title">Compare colors</a>
-            <a href="#space-title">Explore spacing</a>
-          </div>
-        </div>
-      </section>
+      <Introduction />
+      {sections.map(section => (
+        <section id={section.toLowerCase()} class="section anchor-section stack" aria-labelledby={`${section.toLowerCase()}-title`} tabindex="-1">
+          <h2 id={`${section.toLowerCase()}-title`}>{section}</h2>
+          <p class="muted">Content will be added in a later milestone.</p>
+        </section>
+      ))}
     </main>
-    <footer class="container specimen-footer"><p class="annotation">Temporary design review · No final portfolio content</p></footer>
+    <footer class="container"><p class="annotation">Portfolio in progress</p></footer>
   </body>
 </html>
 <style>
-  .specimen-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-6); padding-block: var(--space-8); border-bottom: 1px solid var(--color-border); }
-  .specimen-name { font-weight: 600; }
-  .specimen-name span { font-weight: 400; }
-  .specimen-intro { padding-block: var(--section-space); }
-  .specimen-intro h1 { max-width: 13ch; }
-  .section-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-4); }
-  .swatches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
-  .swatch { height: 6rem; border: 1px solid var(--color-control-border); border-radius: var(--radius); margin-bottom: var(--space-3); }
-  .swatch-item p { font-size: var(--text-small); }
-  .swatch-0 { background: var(--color-bg); }
-  .swatch-1 { background: var(--color-surface); }
-  .swatch-2 { background: var(--color-muted-surface); }
-  .swatch-3 { background: var(--color-text); }
-  .swatch-4 { background: var(--color-muted); }
-  .swatch-5 { background: var(--color-accent); }
-  .spacing-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
-  .space-row { display: flex; align-items: center; gap: var(--space-6); }
-  .space-row code { width: 4ch; color: var(--color-muted); flex-shrink: 0; }
-  .space-bar { height: var(--space-3); background: var(--color-accent); border-radius: 2px; }
-  .specimen-footer { padding-block: var(--space-8); border-top: 1px solid var(--color-border); }
-  @media (min-width: 48rem) { .swatches { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+  .anchor-section { min-height: 45svh; }
+  footer { padding-block: var(--space-8); border-top: 1px solid var(--color-border); }
 </style>

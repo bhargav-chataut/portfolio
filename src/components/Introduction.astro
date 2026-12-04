@@ -1,0 +1,29 @@
+<!-- Explicit content slots until the owner supplies verified copy and a photograph. -->
+<section id="introduction" class="hero" aria-labelledby="name">
+  <div class="hero-copy stack">
+    <p class="annotation">Hello, I’m</p>
+    <h1 id="name">Your name</h1>
+    <p class="lead muted">Your personal introduction will appear here.</p>
+    <p class="muted">Professional focus awaiting your approved wording.</p>
+    <div class="cluster hero-links">
+      <a class="button button-primary" href="#projects">View work</a>
+      <a href="#contact">Get in touch</a>
+    </div>
+  </div>
+  <div class="portrait-placeholder" role="group" aria-label="Portrait awaiting an actual photograph">
+    <div class="portrait-note"><p>Portrait photograph</p><p class="annotation">Awaiting your photo</p></div>
+  </div>
+</section>
+<style>
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-12); align-items: center; padding-block: var(--space-12); }
+  .hero-copy { max-width: 36rem; }
+  .hero-copy h1 { max-width: 12ch; }
+  .hero-links { padding-top: var(--space-2); }
+  .portrait-placeholder { width: 100%; max-width: 24rem; aspect-ratio: 4 / 5; border-radius: var(--radius); border: 1px solid var(--color-border); background: var(--color-muted-surface); display: grid; place-items: center; }
+  .portrait-note { padding: var(--space-6); text-align: center; color: var(--color-muted); }
+  .portrait-note p + p { margin-top: var(--space-2); }
+  @media (min-width: 48rem) {
+    .hero { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--space-12); min-height: 70svh; padding-block: var(--space-8); }
+    .portrait-placeholder { justify-self: end; max-height: 54svh; width: auto; max-width: 100%; height: 26rem; }
+  }
+</style>
