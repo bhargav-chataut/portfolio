@@ -2,7 +2,7 @@ import { Download, Eye, Menu, Moon, Sun, X } from 'lucide-react'
 import { resumeUrl } from './resume/ResumeViewer'
 import { useEffect, useState } from 'react'
 const links = [
-  { href: 'about', label: 'About' },
+  { href: 'about-details', label: 'About' },
   { href: 'work', label: 'Projects' },
   { href: 'research', label: 'Research' },
   { href: 'writing', label: 'Writing' },

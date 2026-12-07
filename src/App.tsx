@@ -1,7 +1,6 @@
 import {
   ArrowDown,
   ArrowUpRight,
-  UserRound,
   Github,
   Linkedin,
   Mail,
@@ -29,14 +28,8 @@ const GITHUB_USER = 'bhargav-chataut'
 const MEDIUM_USER = 'bhargavchataut101'
 
 function PortfolioHome() {
-  const [aboutOpen, setAboutOpen] = useState(() => location.hash === '#about-details')
   const [labOpen, setLabOpen] = useState(false)
   const [archiveOpen, setArchiveOpen] = useState(false)
-  useEffect(() => {
-    const showAbout = () => { if (location.hash === '#about-details') setAboutOpen(true) }
-    window.addEventListener('hashchange', showAbout)
-    return () => window.removeEventListener('hashchange', showAbout)
-  }, [])
   const displayProjects = projects.map((project) => {
     const synced = (
       liveProjects as readonly { href: string; live?: string; demo?: string }[]
@@ -86,9 +79,6 @@ function PortfolioHome() {
               <a className="primary-btn" href="#work">
                 Explore my work <ArrowDown size={16} />
               </a>
-              <button className="text-btn hero-about-button" type="button" onClick={() => setAboutOpen(v => !v)} aria-expanded={aboutOpen} aria-controls="about-details">
-                <UserRound size={16} /> {aboutOpen ? 'Show less' : 'More about me'} <ArrowDown size={14} className={aboutOpen ? 'archive-arrow open' : 'archive-arrow'} />
-              </button>
             </div>
             <div className="hero-socials">
               <a
@@ -120,9 +110,10 @@ function PortfolioHome() {
               alt="Bhargav Chataut" fetchPriority="high" decoding="async" />
           </div>
         </section>
-        <div id="about-details" className="shell about-inline" hidden={!aboutOpen}>
-          {aboutOpen && <AboutDetails />}
-        </div>
+        <section id="about-details" className="section shell about-inline">
+          <SectionHeading title="About me" />
+          <AboutDetails />
+        </section>
         <section className="section shell" id="work">
           <SectionHeading title="Selected work" />
           <div className="projects-grid">
