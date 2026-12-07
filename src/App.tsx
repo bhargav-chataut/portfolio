@@ -8,7 +8,6 @@ import {
 } from 'lucide-react'
 import { MotionConfig, motion } from 'framer-motion'
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { PortraitPortal } from './components/PortraitPortal'
 import { Research } from './components/Research'
 import { articles, articleDate, articleHref } from './data/articles'
 import ResumeViewer from './components/resume/ResumeViewer'
@@ -110,7 +109,10 @@ function PortfolioHome() {
               </a>
             </div>
           </motion.div>
-          <PortraitPortal open={labOpen} onOpen={() => setLabOpen(true)} />
+          <div className="hero-visual portrait-stage">
+            <img className="hero-portrait" src={`${import.meta.env.BASE_URL}portrait/bhargav-chataut.jpg`}
+              alt="Bhargav Chataut" fetchPriority="high" decoding="async" />
+          </div>
         </section>
         <section className="section shell" id="work">
           <SectionHeading title="Selected work" />
@@ -138,7 +140,7 @@ function PortfolioHome() {
           </div>
         </section>
 
-        <Research />
+        <Research onOpenLab={() => setLabOpen(true)} />
 
         <section className="section soft-section" id="writing">
           <div className="shell">
@@ -289,19 +291,12 @@ function PortfolioHome() {
             <PenLine size={16} /> Medium
           </a>
         </div>
-        <button
-          className="lab-key"
-          aria-label="Open hidden laboratory"
-          onClick={() => setLabOpen(true)}
-        >
-          ◇
-        </button>
       </footer>
       {labOpen && (
         <Suspense
           fallback={
             <div className="lab-loading" role="status">
-              Opening the laboratory…
+              Opening Quick Lab…
             </div>
           }
         >

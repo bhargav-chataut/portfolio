@@ -1329,15 +1329,6 @@ em {
 .hero h1 { font-size: clamp(68px, 8.2vw, 124px); overflow-wrap: normal; }
 .hero-actions, .hero-socials, .project-links { flex-wrap: wrap; }
 .portrait-stage { min-height: 0; margin: 0; }
-.portrait-portal { width: min(100%, 340px); aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; background: transparent; position: relative; perspective: 1100px; color: var(--text); }
-.portrait-spin { display: block; width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.2,.75,.15,1); }
-.portrait-portal.is-flipped .portrait-spin { transform: rotateY(180deg); }
-.portrait-face { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; backface-visibility: hidden; border: 1px solid var(--line); }
-.portrait-front .hero-portrait { width: 100%; height: 100%; aspect-ratio: 1; border: 0; border-radius: 50%; object-fit: cover; object-position: center 38%; }
-.portrait-back { transform: rotateY(180deg); background: #efd77c; }
-.chess-avatar { display: block; width: 100%; height: 100%; }
-.portrait-spark { position: absolute; right: 1%; bottom: 5%; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); color: var(--blue); font-size: 21px; transition: transform .35s, background .25s; }
-.portrait-portal:hover .portrait-spark { transform: rotate(75deg) scale(1.1); background: var(--card); }
 .projects-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(30px,4vw,58px) clamp(18px,2.5vw,36px); }
 .curated-card.project-compact { grid-column: auto; display: flex; flex-direction: column; gap: 0; padding-top: 0; border-top: 0; }
 .curated-card .project-figure { width: 100%; }
@@ -1373,8 +1364,6 @@ em {
   .hero h1 { font-size: clamp(54px,13vw,90px); margin-block: 20px; }
   .hero-statement { font-size: clamp(18px,4.8vw,24px); }
   .hero-visual { grid-row: 1; }
-  .portrait-portal { width: min(57vw,210px); }
-  .portrait-spark { width: 32px; height: 32px; font-size: 17px; }
   .hero-actions { gap: 14px; }
   .hero-socials { gap: 14px 20px; margin-top: 24px; }
   .desktop-break { display: none; }
@@ -1387,7 +1376,7 @@ em {
   .about-grid .about-person { order: 2; }
 }
 @media (max-width: 540px) { .projects-grid { grid-template-columns: 1fr; } .curated-card .project-content { padding-top: 16px; } .hero-socials { font-size: 13px; } .footer-socials { gap: 12px; } }
-@media (prefers-reduced-motion: reduce) { .portrait-spin,.portrait-spark,.archive-arrow { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .archive-arrow { transition: none; } }
 
 /* Resume controls stay at the top-right, including mobile. */
 .nav-actions { align-items:center; flex-shrink:0; }
@@ -1400,3 +1389,18 @@ em {
 .nav-resume :focus-visible { outline-offset:-3px; }
 @media(max-width:1000px) { .nav-resume-download span { display:none; } }
 @media(max-width:420px) { .nav-resume-preview,.nav-resume-download { padding-inline:8px; } .nav-actions { gap:6px; } }
+
+/* Static portrait and integrated research experiment. */
+.portrait-stage .hero-portrait { width:min(100%,340px); aspect-ratio:1; border-radius:50%; object-fit:cover; object-position:50% 38%; }
+.research-direct { grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); align-items:start; gap:clamp(24px,5vw,80px); }
+.research-direct h3 { font-size:clamp(23px,2.4vw,32px); line-height:1.25; letter-spacing:-.035em; margin:0 0 16px; }
+.research-copy .inline-link { margin-top:12px; }
+.quick-lab-card { background:var(--soft); border:1px solid var(--line); border-radius:12px; padding:clamp(20px,3vw,32px); min-width:0; }
+.quick-lab-top { display:flex; align-items:center; gap:8px; color:var(--blue); font-size:13px; }
+.quick-lab-visual { color:var(--blue); margin:20px 0; overflow:hidden; border-radius:6px; background:var(--bg); }
+.quick-lab-visual svg { display:block; width:100%; height:auto; }
+.quick-lab-card h3 { font-size:24px; margin-bottom:8px; }
+.quick-lab-card p { margin:0 0 20px; }
+.quick-lab-button { border-radius:6px; }
+.footer { padding-bottom:35px; }
+@media(max-width:760px) { .portrait-stage .hero-portrait { width:min(57vw,210px); } .research-direct { grid-template-columns:1fr; } }

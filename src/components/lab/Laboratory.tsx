@@ -1,8 +1,6 @@
 import { trapDialogFocus } from '../dialogFocus'
 import { useEffect, useRef, useState } from 'react'
 import { X } from 'lucide-react'
-import { ChessAvatar } from './ChessAvatar'
-import { ChessRoom } from './ChessRoom'
 import {
   GAP,
   HEIGHT,
@@ -31,7 +29,6 @@ export default function Laboratory({ onClose }: { onClose: () => void }) {
     running: false,
     best: savedBest(),
   })
-  const [labView, setLabView] = useState<'chess' | 'learning'>('chess')
   const [mode, setMode] = useState<'human' | 'train' | 'agent'>('human')
   const [speed, setSpeed] = useState(20)
   const [running, setRunning] = useState(false)
@@ -200,12 +197,9 @@ export default function Laboratory({ onClose }: { onClose: () => void }) {
       aria-labelledby="lab-title"
     >
       <div className="lab-header">
-        <div className="lab-identity">
-          <div className="lab-avatar"><ChessAvatar /></div>
-          <div>
-            <p className="eyebrow">You found the laboratory</p>
-            <h2 id="lab-title">The other side.</h2>
-          </div>
+        <div>
+          <h2 id="lab-title">Quick Lab</h2>
+          <p className="lab-intro">Learning arcade · Play, train an agent, or watch its learned policy.</p>
         </div>
         <button
           className="theme-toggle"
@@ -215,13 +209,7 @@ export default function Laboratory({ onClose }: { onClose: () => void }) {
           <X size={19} />
         </button>
       </div>
-      <p className="lab-intro">Less résumé, more play. Take a seat, make a move, or train a little agent.</p>
-      <div className="lab-switch" aria-label="Laboratory experiments">
-        <button aria-pressed={labView === 'chess'} onClick={() => { engine.current.running = false; setRunning(false); setLabView('chess') }}>♞ Chess room</button>
-        <button aria-pressed={labView === 'learning'} onClick={() => setLabView('learning')}>✳ Learning arcade</button>
-      </div>
-      {labView === 'chess' && <ChessRoom />}
-      <div className="lab-layout" hidden={labView !== 'learning'}>
+      <div className="lab-layout">
         <div>
           <div className="lab-tabs" aria-label="Play mode">
             {(['human', 'train', 'agent'] as const).map((item) => (
