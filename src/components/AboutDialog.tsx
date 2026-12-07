@@ -18,7 +18,7 @@ export function AboutDetails() {
           </section>
           <section className="profile-hobbies">
             <h3><Heart size={19} /> Hobbies</h3>
-            <div className="profile-skills">{['Chess', 'Basketball', 'Trading', 'Anime'].map(hobby => <span key={hobby}>{hobby}</span>)}</div>
+            <div className="profile-skills">{['Chess', 'Basketball', 'Football', 'Trading', 'Poker', 'Anime'].map(hobby => <span key={hobby}>{hobby}</span>)}</div>
           </section>
         </div>
       </div>
