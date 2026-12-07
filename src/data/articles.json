@@ -1,0 +1,68 @@
+[
+  {
+    "slug": "rag-101-part-2-deep-dive-into-retrieval",
+    "title": "RAG_101: Part 2 Deep Dive into Retrieval",
+    "published": "2026-08-02",
+    "minutes": 4,
+    "originalUrl": "https://medium.com/@bhargavchataut101/rag-101-part-2-deep-dive-into-retrieval-2c20fd35d848",
+    "image": "articles/rag-101-part-2-deep-dive-into-retrieval-1.jpg",
+    "excerpt": "The second step in making RAG after figuring out chunking is retrieval. The simplest approach is to embed the chunks into a vector space, run a cosine similarity against a user’s question, and feed the top matches to an LLM.",
+    "tags": [
+      "rags",
+      "ai-engineering",
+      "software-engineering"
+    ]
+  },
+  {
+    "slug": "rag-101-part-1-intricacies-of-chunking",
+    "title": "RAG_101: Part 1 Intricacies of Chunking",
+    "published": "2026-08-01",
+    "minutes": 5,
+    "originalUrl": "https://medium.com/@bhargavchataut101/rag-101-part-1-intricacies-of-chunking-6e2684fd724e",
+    "image": "articles/rag-101-part-1-intricacies-of-chunking-1.png",
+    "excerpt": "Chunking is the foundational process of splitting massive data sources, such as PDFs, text files, or JSON logs, into smaller, digestible segments of text. Each chunk should ideally capture a cohesive piece of an idea from the source material.",
+    "tags": [
+      "chunking",
+      "ai-engineering",
+      "ai"
+    ]
+  },
+  {
+    "slug": "europe-s-2030-energy-gamble-how-the-eu-is-rewiring-its-economy",
+    "title": "Europe’s 2030 Energy Gamble: How the EU Is Rewiring Its Economy",
+    "published": "2026-07-28",
+    "minutes": 3,
+    "originalUrl": "https://medium.com/@bhargavchataut101/europes-2030-energy-gamble-how-the-eu-is-rewiring-its-economy-d80b9f4f0e64",
+    "image": "articles/europe-s-2030-energy-gamble-how-the-eu-is-rewiring-its-economy-1.jpg",
+    "excerpt": "Europe is silently rewriting how it powers its entire economy from homes, factories, cars, and cities. The European Commission says the EU needs roughly €660 billion a year in energy investment from 2026 to 2030, while REPowerEU alone has mobilized close to €300 billion to break dependence on Russian fossil fuels.",
+    "tags": [
+      "energy",
+      "renewable-energy",
+      "economy"
+    ]
+  },
+  {
+    "slug": "understanding-async-programming",
+    "title": "Understanding Async Programming",
+    "published": "2026-06-17",
+    "minutes": 2,
+    "originalUrl": "https://medium.com/@bhargavchataut101/understanding-async-programming-6120d8cebb55",
+    "image": "articles/understanding-async-programming-1.jpg",
+    "excerpt": "In many programs, operations take time not because they require heavy computation, but because they are waiting on I/O (Input/Output).",
+    "tags": []
+  },
+  {
+    "slug": "understanding-object-oriented-programming-oop",
+    "title": "Understanding Object Oriented Programming (OOP)",
+    "published": "2026-06-13",
+    "minutes": 3,
+    "originalUrl": "https://medium.com/@bhargavchataut101/understanding-object-oriented-programming-oop-0924731860b4",
+    "image": "articles/understanding-object-oriented-programming-oop-1.png",
+    "excerpt": "Object oriented programming is a paradigm centered around on modelling a software as a collection of objects, each holding data and certain procedures. Objects are bundle of data and behaviors that can interact with other objects in applications.",
+    "tags": [
+      "oop",
+      "programming",
+      "python"
+    ]
+  }
+]

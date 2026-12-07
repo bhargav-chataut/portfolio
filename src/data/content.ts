@@ -1,54 +1,82 @@
-export const projects = [
+import type { Project } from '../components/ProjectCard'
+
+// Curated order and local, source-verified imagery are intentional.
+// Repository sync may supplement links, but never replaces this presentation.
+export const projects: Project[] = [
   {
-    name: 'ev2030-RAG',
-    blurb: 'Grounded RAG over EU energy policy documents with hybrid retrieval, semantic chunking, reranking, and Eurostat fact-checking.',
-    stack: ['Python', 'RAG', 'BM25', 'Sentence Transformers', 'Streamlit'],
-    href: 'https://github.com/bhargav-chataut/ev2030-RAG',
-    live: 'https://ev2030-rag.streamlit.app/',
-    accent: 'EU ENERGY / RAG',
-    image: 'https://raw.githubusercontent.com/bhargav-chataut/ev2030-RAG/main/images/demo1.jpg',
-    imageAlt: 'EU Energy Transition Analyzer interface',
+    name: 'World Models',
+    repo: 'world_model_2018',
+    blurb:
+      'Visual world modeling for CarRacing: a VAE learns compact representations of the environment, with an MDN-RNN planned to model future latent dynamics.',
+    href: 'https://github.com/bhargav-chataut/world_model_2018',
+    image: 'projects/world-models-reconstructions.png',
+    imageAlt:
+      'Eight original CarRacing frames and their VAE reconstructions from the World Models repository',
+    caption: 'CarRacing observations and VAE reconstructions',
+    secondaryImage: 'projects/world-models-latent-space.jpg',
+    secondaryAlt:
+      'PCA visualization of the VAE’s learned latent representations',
+    secondaryCaption: 'Learned latent space, projected with PCA',
+    status:
+      'VAE implemented and evaluated. MDN-RNN dynamics, the controller, and multi-step predictions are the next stages.',
   },
   {
-    name: 'ClashCoach',
-    blurb: 'AI-powered Clash Royale deck analyzer with ML-based win-rate prediction, deck scoring, and matchup analysis.',
-    stack: ['Python', 'FastAPI', 'Machine Learning'],
-    href: 'https://github.com/bhargav-chataut/ClashCoach',
-    accent: 'GAME AI / ML',
-    image: 'https://raw.githubusercontent.com/bhargav-chataut/ClashCoach/main/screenshots/hero.jpg',
-    imageAlt: 'ClashCoach application hero screen',
+    name: 'PortPower AI',
+    repo: 'PortPowerAI',
+    blurb:
+      'An AI-assisted maritime decision platform exploring ways to reduce energy costs and emissions. The prototype compares fleet electrification and charging schedules using explicit, simulated planning assumptions.',
+    href: 'https://github.com/bhargav-chataut/PortPowerAI',
+    image: 'projects/portpower-demo.png',
+    imageAlt:
+      'PortPower AI’s original offline demo with a port layout, charging controls, and simulated energy estimates',
+    caption: 'Original offline demo · simulated port scenario',
   },
   {
-    name: 'movie_summary_GPT',
-    blurb: 'A custom NanoGPT web app trained on ~42K CMU movie plots to generate believable plot summaries from a title.',
-    stack: ['PyTorch', 'nanoGPT', 'FastAPI', 'React', 'Docker'],
+    name: 'Tacit',
+    repo: 'tacit',
+    blurb:
+      'Blink-powered communication for ICU patients. This assistive communication prototype combines computer vision, AI-assisted responses, a scanning keyboard, and voice synthesis.',
+    href: 'https://github.com/bhargav-chataut/tacit',
+    demo: 'https://www.youtube.com/watch?v=S2FhpCqxrm8',
+    image: 'projects/tacit-interface.jpg',
+    imageAlt:
+      'Tacit’s six-option patient communication board, including Pain, Water, Position, Bathroom, Something Else, and Keyboard',
+    caption: 'Patient communication board · repository screenshot',
+  },
+  {
+    name: 'Movie Summary GPT',
+    repo: 'movie_summary_GPT',
+    blurb:
+      'A custom NanoGPT model trained on the CMU Movie Summary Corpus, generating plot summaries inside an interactive movie-night conversation.',
     href: 'https://github.com/bhargav-chataut/movie_summary_GPT',
-    accent: 'LLM / FROM SCRATCH',
-    image: 'https://raw.githubusercontent.com/bhargav-chataut/movie_summary_GPT/master/assets/demo.gif',
-    imageAlt: 'Movie Summary GPT application demo',
+    demo: 'https://www.youtube.com/watch?v=9wqO9jli4SI',
+    image: 'projects/movie-summary-preview.png',
+    imageAlt:
+      'A frame from the repository’s Movie Night Conversation demo showing a generated plot summary',
+    caption: 'Frame from the original demo recording',
   },
   {
     name: 'BullyBarrier',
-    blurb: 'NLP classification pipeline for harmful and abusive social-media text using TF-IDF and logistic regression.',
-    stack: ['Python', 'scikit-learn', 'NLP', 'TF-IDF'],
+    repo: 'BullyBarrier',
+    blurb:
+      'A machine learning pipeline for classifying social media posts related to self-harm and abuse, with TF-IDF, logistic regression, and analysis of false positives and false negatives.',
     href: 'https://github.com/bhargav-chataut/BullyBarrier',
-    accent: 'NLP / SAFETY',
+    image: 'projects/bullybarrier-evaluation.svg',
+    imageAlt:
+      'BullyBarrier’s original logistic regression classification report and confusion matrix',
+    caption: 'Classification report and confusion matrix',
   },
   {
-    name: 'SkySnap',
-    blurb: 'Android app for real-time sunrise and sunset times around the world using the Open-Meteo API.',
-    stack: ['Kotlin', 'Android', 'Open-Meteo'],
-    href: 'https://github.com/bhargav-chataut/SkySnap',
-    accent: 'ANDROID / API',
-    image: 'https://raw.githubusercontent.com/bhargav-chataut/SkySnap/main/app/assests/SkyNap.gif',
-    imageAlt: 'SkySnap Android application demo',
-  },
-  {
-    name: 'Air-Canvas',
-    blurb: 'Touchless webcam drawing app that turns finger movement into a lightweight air canvas.',
-    stack: ['Python', 'OpenCV', 'MediaPipe'],
-    href: 'https://github.com/bhargav-chataut/Air-Canvas',
-    accent: 'VISION / INTERACTION',
+    name: 'EU Energy Transition Analyzer',
+    repo: 'ev2030-RAG',
+    blurb:
+      'Grounded RAG over EU energy policy documents, combining hybrid retrieval, cross-encoder reranking, and Eurostat fact-checking.',
+    href: 'https://github.com/bhargav-chataut/ev2030-RAG',
+    live: 'https://ev2030-rag.streamlit.app/',
+    image: 'projects/eu-energy-interface.jpg',
+    imageAlt:
+      'EU Energy Transition Analyzer’s original Streamlit interface with policy questions and grounded answers',
+    caption: 'Policy retrieval and fact-checking interface',
   },
 ]
 

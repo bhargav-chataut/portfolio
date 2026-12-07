@@ -25,7 +25,7 @@ jobs:
         with:
           node-version: 24
       - run: npm install
-      - name: Sync GitHub pins and Medium posts
+      - name: Sync selected GitHub projects and Medium posts
         run: node scripts/sync-content.mjs
         env:
           GITHUB_TOKEN: ${{ github.token }}
