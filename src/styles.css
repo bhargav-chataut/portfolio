@@ -1443,19 +1443,15 @@ em {
 @media(max-width:480px) { .profile-facts { grid-template-columns:1fr; } .profile-dialog-identity img { width:48px; height:48px; } .profile-dialog-identity { gap:10px; } }
 
 
-/* Exactly three page-wide floors. Each background is painted once per chapter. */
-:root{--floor-one:#101114;--floor-two:#171b20;--floor-three:#1d1c20;--nav:var(--floor-one)}
-:root[data-theme=light]{--floor-one:#f2f0eb;--floor-two:#e8eeec;--floor-three:#eae5df;--nav:var(--floor-one)}
-.section-band{width:100%;display:flow-root;border:0;background-color:var(--floor);background-image:var(--texture);background-size:var(--texture-size);background-position:top center}
-.floor-one{--floor:var(--floor-one);--texture:none;--texture-size:auto}
-.floor-two{--floor:var(--floor-two);--texture:radial-gradient(circle,#8fa3b00d .65px,transparent .85px);--texture-size:20px 20px}
-.floor-three{--floor:var(--floor-three);--texture:repeating-linear-gradient(125deg,transparent 0 16px,#d6c7bb04 16px 17px);--texture-size:auto}
-:root[data-theme=light] .floor-two{--texture:radial-gradient(circle,#526b670f .65px,transparent .85px)}
-:root[data-theme=light] .floor-three{--texture:repeating-linear-gradient(125deg,transparent 0 16px,#84766b05 16px 17px)}
+/* One continuous middle-floor palette and fine technical texture. */
+:root{--bg:#171b20;--nav:#171b20;--soft:#1e232a;--card:#242a32;--field:#1d2229;--line:#343c46;--site-texture:radial-gradient(circle,#8fa3b00d .65px,transparent .85px)}
+:root[data-theme=light]{--bg:#e8eeec;--nav:#e8eeec;--soft:#f0f4f2;--card:#f6f8f7;--field:#f6f8f7;--line:#cbd6d2;--site-texture:radial-gradient(circle,#526b670f .65px,transparent .85px)}
+body{background-color:var(--bg);background-image:var(--site-texture);background-size:20px 20px}
+.section-band{width:100%;display:flow-root;border:0;background:transparent}
 .floor-one .hero{padding-bottom:clamp(40px,5vw,75px)}
 .floor-one #work,.floor-two #research,.floor-three .contact{padding-top:clamp(44px,6vw,88px)}
 .section-band>section{background:transparent}
-#top{background:var(--floor-three)}
+#top{background:transparent}
 
 /* Expanded profile details belong to the hero, not a modal. */
 .about-inline[hidden]{display:none}
