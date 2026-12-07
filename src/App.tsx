@@ -100,6 +100,7 @@ function PortfolioHome({ onResume }: { onResume: () => void }) {
               >
                 LinkedIn
               </a>
+              <a href="mailto:bhargavchataut.bc@gmail.com">Email</a>
               <a
                 href="https://medium.com/@bhargavchataut101"
                 target="_blank"
@@ -279,6 +280,9 @@ function PortfolioHome({ onResume }: { onResume: () => void }) {
             rel="noreferrer"
           >
             <Linkedin size={16} /> LinkedIn
+          </a>
+          <a href="mailto:bhargavchataut.bc@gmail.com">
+            <Mail size={16} /> Email
           </a>
           <a
             href={`https://medium.com/@${MEDIUM_USER}`}
