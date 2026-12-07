@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Repeat2 } from 'lucide-react'
 import { ChessAvatar } from './lab/ChessAvatar'
 
 export function PortraitPortal({ open, onOpen }: { open: boolean; onOpen: () => void }) {
@@ -25,7 +26,7 @@ export function PortraitPortal({ open, onOpen }: { open: boolean; onOpen: () => 
           </span>
           <span className="portrait-face portrait-back" aria-hidden="true"><ChessAvatar /></span>
         </span>
-        <span className="portrait-spark" aria-hidden="true">✳</span>
+        <span className="portrait-spark" aria-hidden="true"><Repeat2 size={21} strokeWidth={1.7} /></span>
       </button>
     </div>
   )
