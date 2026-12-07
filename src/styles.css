@@ -1443,33 +1443,10 @@ em {
 @media(max-width:480px) { .profile-facts { grid-template-columns:1fr; } .profile-dialog-identity img { width:48px; height:48px; } .profile-dialog-identity { gap:10px; } }
 
 
-/* Quiet, continuous graphite canvas. Large ambient washes, no visible grid. */
-:root {
-  --bg:#171b20;
-  --nav:#171b20ed;
-  --soft:#1e232a;
-  --card:#242a32;
-  --field:#1d2229;
-  --line:#343c46;
-  --site-ambient:radial-gradient(ellipse at 82% 2%, #8398be10 0%, transparent 39%),radial-gradient(ellipse at 0% 37%, #769a9410 0%, transparent 40%),radial-gradient(ellipse at 94% 78%, #9396bf0c 0%, transparent 44%);
-}
-:root[data-theme=light] {
-  --bg:#e8eeec;
-  --nav:#e8eeeced;
-  --soft:#f0f4f2;
-  --card:#f6f8f7;
-  --field:#f6f8f7;
-  --line:#cbd6d2;
-  --site-ambient:radial-gradient(ellipse at 82% 2%, #ffffffaa 0%, transparent 40%),radial-gradient(ellipse at 0% 37%, #9ab8af20 0%, transparent 40%),radial-gradient(ellipse at 94% 78%, #b1bfd42b 0%, transparent 44%);
-}
-body {
-  background-color:var(--bg);
-  background-image:var(--site-ambient);
-  background-size:100% 100%;
-  background-repeat:no-repeat;
-}
-body:before { opacity:.028; }
-.nav-wrap { backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+/* One continuous middle-floor palette and fine technical texture. */
+:root{--bg:#171b20;--nav:#171b20;--soft:#1e232a;--card:#242a32;--field:#1d2229;--line:#343c46;--site-texture:radial-gradient(circle,#8fa3b00d .65px,transparent .85px)}
+:root[data-theme=light]{--bg:#e8eeec;--nav:#e8eeec;--soft:#f0f4f2;--card:#f6f8f7;--field:#f6f8f7;--line:#cbd6d2;--site-texture:radial-gradient(circle,#526b670f .65px,transparent .85px)}
+body{background-color:var(--bg);background-image:var(--site-texture);background-size:20px 20px}
 .section-band{width:100%;display:flow-root;border:0;background:transparent}
 .floor-one .hero{padding-bottom:clamp(40px,5vw,75px)}
 .floor-one #work,.floor-two #research,.floor-three .contact{padding-top:clamp(44px,6vw,88px)}
