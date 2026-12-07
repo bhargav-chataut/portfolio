@@ -1546,3 +1546,36 @@ body{background-color:var(--bg);background-image:var(--site-texture);background-
   .landing-fact{padding-inline:14px}
 }
 @media(max-width:370px){.landing-facts{grid-template-columns:1fr;gap:18px}.landing-fact{border:0;padding:0}}
+
+/* Fit all introductory content, including About, into the desktop landing viewport. */
+.landing-profile {
+  min-height:calc(100vh - 85px);
+  min-height:calc(100svh - 85px);
+  padding-block:clamp(18px,3vh,40px);
+  gap:clamp(18px,3vh,32px);
+}
+.floor-one .landing-profile .profile-hero {
+  grid-template-columns:minmax(0,1fr) minmax(160px,230px);
+  align-content:center;
+}
+.landing-profile .profile-hero h1{font-size:clamp(52px,min(6.3vw,11vh),88px);margin:10px 0 12px}
+.landing-profile .profile-hero .hero-statement{font-size:clamp(18px,2.8vh,24px);line-height:1.35}
+.landing-profile .profile-hero .hero-bio{margin-top:10px}
+.landing-profile .profile-hero .hero-actions{margin-top:16px}
+.landing-profile .profile-hero .hero-socials{margin-top:14px}
+.landing-about{padding-top:18px;scroll-margin-top:0}
+.landing-about h2{font-size:clamp(28px,4vh,38px);margin-bottom:14px}
+.landing-fact h3{margin-bottom:8px}
+.landing-tags span{padding:3px 6px}
+@media(min-width:901px) and (max-height:800px){
+  .landing-profile{padding-block:16px;gap:18px}
+  .landing-profile .profile-hero .hero-portrait{max-width:200px}
+  .landing-about{padding-top:14px}
+  .landing-about h2{margin-bottom:12px}
+}
+@media(max-width:760px){
+  .landing-profile{padding-block:28px 38px;gap:24px}
+  .floor-one .landing-profile .profile-hero{grid-template-columns:1fr;gap:14px}
+  .landing-profile .profile-hero h1{font-size:clamp(43px,10vw,72px)}
+  .landing-profile .profile-hero .portrait-stage{width:120px}
+}
