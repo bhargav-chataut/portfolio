@@ -8,7 +8,7 @@ import {
 } from 'lucide-react'
 import { MotionConfig, motion } from 'framer-motion'
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { Landscape } from './components/Landscape'
+import { PortraitPortal } from './components/PortraitPortal'
 import { Research } from './components/Research'
 import { articles, articleDate, articleHref } from './data/articles'
 import ResumeViewer from './components/resume/ResumeViewer'
@@ -29,6 +29,7 @@ const MEDIUM_USER = 'bhargavchataut101'
 
 function PortfolioHome({ onResume }: { onResume: () => void }) {
   const [labOpen, setLabOpen] = useState(false)
+  const [archiveOpen, setArchiveOpen] = useState(false)
   const displayProjects = projects.map((project) => {
     const synced = (
       liveProjects as readonly { href: string; live?: string; demo?: string }[]
@@ -39,7 +40,7 @@ function PortfolioHome({ onResume }: { onResume: () => void }) {
       demo: project.demo || synced?.demo,
     }
   })
-  const displayWriting = articles.slice(0, 3)
+  const displayWriting = archiveOpen ? articles : articles.slice(0, 3)
   const newWriting = (
     liveWriting as readonly { title: string; meta: string; href: string }[]
   ).filter(
@@ -111,22 +112,13 @@ function PortfolioHome({ onResume }: { onResume: () => void }) {
               </button>
             </div>
           </motion.div>
-          <div className="hero-visual">
-            <Landscape />
-            <img
-              className="hero-portrait"
-              src={`${import.meta.env.BASE_URL}portrait/bhargav-chataut.jpg`}
-              alt="Bhargav Chataut in front of a brick wall"
-              fetchPriority="high"
-              decoding="async"
-            />
-          </div>
+          <PortraitPortal open={labOpen} onOpen={() => setLabOpen(true)} />
         </section>
         <section className="section shell" id="work">
           <SectionHeading title="Selected work" />
           <div className="projects-grid">
-            {displayProjects.map((p, i) => (
-              <ProjectCard key={p.name} project={p} index={i} />
+            {displayProjects.map((p) => (
+              <ProjectCard key={p.name} project={p} />
             ))}
           </div>
           <a
@@ -164,20 +156,16 @@ function PortfolioHome({ onResume }: { onResume: () => void }) {
                 />
               ))}
             </div>
-            <details className="writing-archive">
-              <summary>Explore all {articles.length} articles</summary>
-              <div className="writing-list">
-                {articles.slice(3).map((article) => (
-                  <WritingCard
-                    key={article.slug}
-                    title={article.title}
-                    meta={`${articleDate(article.published)} · ${article.minutes} min read`}
-                    href={articleHref(article.slug)}
-                    image={article.image}
-                  />
-                ))}
-              </div>
-            </details>
+            {articles.length > 3 && (
+              <button
+                className="archive-toggle"
+                aria-expanded={archiveOpen}
+                onClick={() => setArchiveOpen((value) => !value)}
+              >
+                {archiveOpen ? 'Show fewer articles' : `Explore all ${articles.length} articles`}
+                <ArrowDown size={16} className={archiveOpen ? 'archive-arrow open' : 'archive-arrow'} />
+              </button>
+            )}
             {newWriting.length > 0 && (
               <div className="writing-integrations">
                 <span className="mini-label">New on Medium</span>

@@ -1322,3 +1322,69 @@ em {
     order: -1;
   }
 }
+
+/* Responsive design pass: one deliberate grid, a real portrait, and quieter metadata. */
+.shell { width: min(1440px, calc(100% - clamp(32px, 8vw, 128px))); }
+.hero { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); min-height: 0; padding-block: clamp(72px, 9vw, 144px); gap: clamp(24px, 5vw, 85px); }
+.hero h1 { font-size: clamp(68px, 8.2vw, 124px); overflow-wrap: normal; }
+.hero-actions, .hero-socials, .project-links { flex-wrap: wrap; }
+.portrait-stage { min-height: 0; margin: 0; }
+.portrait-portal { width: min(100%, 340px); aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; background: transparent; position: relative; perspective: 1100px; color: var(--text); }
+.portrait-spin { display: block; width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.2,.75,.15,1); }
+.portrait-portal.is-flipped .portrait-spin { transform: rotateY(180deg); }
+.portrait-face { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; backface-visibility: hidden; border: 1px solid var(--line); }
+.portrait-front .hero-portrait { width: 100%; height: 100%; aspect-ratio: 1; border: 0; border-radius: 50%; object-fit: cover; object-position: center 38%; }
+.portrait-back { transform: rotateY(180deg); background: #efd77c; }
+.chess-avatar { display: block; width: 100%; height: 100%; }
+.portrait-spark { position: absolute; right: 1%; bottom: 5%; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); color: var(--blue); font-size: 21px; transition: transform .35s, background .25s; }
+.portrait-portal:hover .portrait-spark { transform: rotate(75deg) scale(1.1); background: var(--card); }
+.projects-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(30px,4vw,58px) clamp(18px,2.5vw,36px); }
+.curated-card.project-compact { grid-column: auto; display: flex; flex-direction: column; gap: 0; padding-top: 0; border-top: 0; }
+.curated-card .project-figure { width: 100%; }
+.curated-card .project-media { position: relative; height: auto; aspect-ratio: 16 / 10; width: 100%; border-radius: 8px; }
+.curated-card .project-media img { object-fit: contain; object-position: center; }
+.curated-card .project-content { padding-top: 20px; }
+.curated-card h3 { font-size: clamp(22px,2.1vw,30px); margin-bottom: 12px; overflow-wrap: anywhere; }
+.curated-card p { font-size: 14px; line-height: 1.7; }
+.curated-card .project-links { gap: 12px 16px; padding-top: 18px; }
+.curated-card .project-links a { font-size: 13px; }
+.demo-poster { padding: 0; cursor: pointer; }
+.play-bubble,.live-bubble { position: absolute; display: grid; place-items: center; color: #fff; background: #14151bd9; border: 1px solid #ffffff66; border-radius: 50%; width: 48px; height: 48px; transition: transform .2s; }
+.play-bubble { left: calc(50% - 24px); top: calc(50% - 24px); }
+.live-bubble { width: 34px; height: 34px; right: 10px; bottom: 10px; }
+.demo-poster:hover .play-bubble { transform: scale(1.12); }
+.project-video iframe { width: 100%; height: 100%; border: 0; }
+.video-close { position: absolute; top: 5px; right: 5px; z-index: 1; width: 32px; height: 32px; border: 0; border-radius: 50%; color: white; background: #101114dc; font-size: 22px; }
+.experience-item { grid-template-columns: minmax(0,1fr) minmax(0,1.4fr); align-items: center; gap: 20px 44px; padding-block: 26px; }
+.experience-identity { display: flex; align-items: center; gap: 18px; min-width: 0; }
+.experience-logo { display: grid; place-items: center; background: #f2f0eb; width: 64px; height: 64px; border-radius: 50%; flex: 0 0 64px; padding: 9px; overflow: hidden; }
+.experience-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.experience-identity h3 { margin: 0 0 4px; font-size: 21px; }
+.experience-identity .experience-role { margin: 0; }
+.experience-identity .experience-period { display: block; margin-top: 4px; }
+.experience-text { grid-row: auto; grid-column: auto; }
+.archive-toggle { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; padding: 18px 0; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--blue); text-align: left; font-size: 14px; }
+.archive-arrow { transition: transform .25s; }
+.archive-arrow.open { transform: rotate(180deg); }
+.about-grid { grid-template-columns: minmax(0,1fr) minmax(0,2fr); }
+@media (max-width: 1000px) { .projects-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .hero h1 { font-size: clamp(58px,9vw,90px); } }
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; padding-block: 52px 44px; gap: 28px; }
+  .hero h1 { font-size: clamp(54px,13vw,90px); margin-block: 20px; }
+  .hero-statement { font-size: clamp(18px,4.8vw,24px); }
+  .hero-visual { grid-row: 1; }
+  .portrait-portal { width: min(57vw,210px); }
+  .portrait-spark { width: 32px; height: 32px; font-size: 17px; }
+  .hero-actions { gap: 14px; }
+  .hero-socials { gap: 14px 20px; margin-top: 24px; }
+  .desktop-break { display: none; }
+  .experience-item,.about-grid { grid-template-columns: 1fr; gap: 20px; }
+  .experience-text { padding-left: 0; }
+  .nav { gap: 12px; }
+  .nav-actions { gap: 8px; }
+  .brand { white-space: normal; }
+  .section-heading h2 { font-size: clamp(32px,8vw,42px); }
+  .about-grid .about-person { order: 2; }
+}
+@media (max-width: 540px) { .projects-grid { grid-template-columns: 1fr; } .curated-card .project-content { padding-top: 16px; } .hero-socials { font-size: 13px; } .footer-socials { gap: 12px; } }
+@media (prefers-reduced-motion: reduce) { .portrait-spin,.portrait-spark,.archive-arrow { transition: none; } }
