@@ -164,3 +164,26 @@
 .lab-header h2 { margin-top:0; }
 .lab-header .lab-intro { margin:0; }
 @media(max-width:540px) { .lab-metrics { grid-template-columns:1fr 1fr; } .lab-dialog { padding:16px; } }
+
+/* Responsive arcade controls, smooth canvas and compact scoreboard. */
+.lab-dialog { width:min(1140px,calc(100% - 28px)); padding:clamp(16px,3vw,32px); }
+.lab-layout { grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); align-items:start; gap:clamp(20px,3vw,36px); margin-top:22px; }
+.lab-tabs { gap:5px; padding:4px; border:1px solid var(--line); background:var(--soft); border-radius:9px; margin-bottom:14px; }
+.lab-tabs button { border:0; border-radius:6px; padding:10px 6px; font-weight:500; }
+.lab-tabs button[aria-pressed=true] { background:var(--button); color:var(--button-text); }
+.game-surface { border-radius:10px; overflow:hidden; isolation:isolate; touch-action:none; cursor:pointer; }
+.game-surface canvas { touch-action:none; }
+.game-surface canvas:focus-visible { outline-offset:-3px; }
+.game-hud { position:absolute; z-index:1; top:12px; left:12px; right:12px; display:flex; justify-content:space-between; gap:8px; pointer-events:none; font:11px var(--mono); color:var(--muted); }
+.game-hud strong { color:var(--text); font-size:14px; margin-left:4px; }
+.game-overlay { z-index:2; gap:12px; text-align:center; padding:14px; background:color-mix(in srgb,var(--bg) 68%,transparent); }
+.game-overlay span { color:var(--text); font-size:clamp(16px,2.5vw,22px); }
+.game-overlay .primary-btn { border-radius:7px; padding:11px 20px; }
+.game-buttons { display:flex; gap:6px; flex-shrink:0; }
+.game-buttons button { display:inline-flex; gap:6px; align-items:center; justify-content:center; min-height:36px; border-radius:6px; }
+.lab-stats { border:1px solid var(--line); border-radius:10px; background:var(--soft); padding:16px; }
+.lab-metrics { margin:0 0 20px; gap:14px; }
+.lab-metrics strong { font-size:clamp(25px,3vw,34px); }
+.lab-metrics span { line-height:1.5; }
+.lab-explanation { margin-bottom:0; }
+@media(max-width:760px) { .lab-layout { grid-template-columns:minmax(0,1fr); } .lab-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); } .game-controls { flex-wrap:wrap; } }

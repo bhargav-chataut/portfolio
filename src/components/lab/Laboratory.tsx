@@ -1,6 +1,6 @@
 import { trapDialogFocus } from '../dialogFocus'
 import { useEffect, useRef, useState } from 'react'
-import { X } from 'lucide-react'
+import { X, RotateCcw, Pause, Play } from 'lucide-react'
 import {
   GAP,
   HEIGHT,
@@ -28,10 +28,12 @@ export default function Laboratory({ onClose }: { onClose: () => void }) {
     flap: false,
     running: false,
     best: savedBest(),
+    clockReset: true,
   })
   const [mode, setMode] = useState<'human' | 'train' | 'agent'>('human')
   const [speed, setSpeed] = useState(20)
   const [running, setRunning] = useState(false)
+  const [started, setStarted] = useState(false)
   const [stats, setStats] = useState({
     score: 0,
     episodes: 0,
@@ -58,7 +60,10 @@ export default function Laboratory({ onClose }: { onClose: () => void }) {
     state.world = newWorld()
     state.running = false
     state.flap = false
+    state.clockReset = true
+    setStarted(false)
     setRunning(false)
+    setStats(s => ({ ...s, score: 0, dead: false }))
   }, [mode])
   useEffect(() => {
     const state = engine.current
@@ -66,51 +71,82 @@ export default function Laboratory({ onClose }: { onClose: () => void }) {
       last = 0,
       accumulator = 0,
       lastUI = 0
+    let previousY = state.world.y
+    let previousPipes = state.world.pipes.map(p => p.x)
+    const tick = 1000 / 60
+    const snapshot = () => {
+      setStats({
+        score: state.world.score, episodes: state.learner.episodes,
+        best: state.best, agentBest: state.learner.best,
+        epsilon: state.learner.epsilon, history: [...state.learner.history],
+        dead: state.world.dead,
+      })
+    }
+    const onVisibility = () => {
+      state.clockReset = true
+      if (document.hidden && state.running) {
+        state.running = false
+        state.flap = false
+        setRunning(false)
+      }
+    }
+    document.addEventListener('visibilitychange', onVisibility)
     const draw = (time: number) => {
-      const elapsed = last ? Math.min(50, time - last) : 0
+      const reset = state.clockReset
+      const elapsed = last && !reset ? Math.min(50, time - last) : 0
       last = time
+      if (reset || !state.running || document.hidden) {
+        accumulator = 0
+        previousY = state.world.y
+        previousPipes = state.world.pipes.map(p => p.x)
+        state.clockReset = false
+      }
       if (state.running && !document.hidden) {
         accumulator += elapsed
-        const count =
-          mode === 'train'
-            ? speed * 5
-            : Math.min(3, Math.floor(accumulator / (1000 / 60)))
-        if (mode !== 'train') accumulator -= count * (1000 / 60)
+        const ticks = Math.min(3, Math.floor((accumulator + 1e-6) / tick))
+        accumulator = Math.max(0, accumulator - ticks * tick)
+        const count = mode === 'train' ? ticks * speed * 5 : ticks
+        const deadline = performance.now() + 8
         for (let i = 0; i < count; i++) {
-          const before = stateKey(state.world)
-          const action =
-            mode === 'human'
-              ? state.flap
-                ? 1
-                : 0
-              : state.learner.action(state.world, mode === 'train')
+          if (mode === 'train' && i > 0 && performance.now() >= deadline) break
+          const world = state.world
+          if (mode !== 'train') {
+            previousY = world.y
+            previousPipes = world.pipes.map(p => p.x)
+          }
+          const before = mode === 'train' ? stateKey(world) : ''
+          const action = mode === 'human' ? (state.flap ? 1 : 0) : state.learner.action(world, mode === 'train')
           state.flap = false
-          const reward = step(state.world, action === 1)
-          if (mode === 'train')
-            state.learner.learn(before, action, reward, state.world)
-          if (state.world.dead) {
+          const reward = step(world, action === 1)
+          if (mode === 'train') state.learner.learn(before, action, reward, world)
+          if (world.dead) {
             if (mode === 'human') {
-              state.best = Math.max(state.best, state.world.score)
-              try {
-                localStorage.setItem('particle-high-score', String(state.best))
-              } catch {
-                /* Optional persistence. */
-              }
+              state.best = Math.max(state.best, world.score)
+              try { localStorage.setItem('particle-high-score', String(state.best)) } catch { /* Optional persistence. */ }
               state.running = false
+              state.clockReset = true
               setRunning(false)
+              snapshot()
               break
-            } else state.world = newWorld()
+            }
+            state.world = newWorld()
+            previousY = state.world.y
+            previousPipes = state.world.pipes.map(p => p.x)
           }
         }
       }
-      const c = canvas.current!
-      const ctx = c.getContext('2d')!
-      const scale = Math.min(devicePixelRatio, 2)
-      if (c.width !== WIDTH * scale) {
-        c.width = WIDTH * scale
-        c.height = HEIGHT * scale
+      const c = canvas.current
+      if (!c) return
+      const ctx = c.getContext('2d')
+      if (!ctx) return
+      const scale = Math.min(window.devicePixelRatio || 1, 2)
+      const pixelsWide = Math.round(WIDTH * scale), pixelsHigh = Math.round(HEIGHT * scale)
+      if (c.width !== pixelsWide || c.height !== pixelsHigh) {
+        c.width = pixelsWide
+        c.height = pixelsHigh
       }
-      ctx.setTransform(scale, 0, 0, scale, 0, 0)
+      ctx.setTransform(pixelsWide / WIDTH, 0, 0, pixelsHigh / HEIGHT, 0, 0)
+      const blend = state.running && mode !== 'train' ? Math.min(1, accumulator / tick) : 1
       const light = document.documentElement.dataset.theme === 'light'
       ctx.fillStyle = light ? '#eae8e3' : '#101114'
       ctx.fillRect(0, 0, WIDTH, HEIGHT)
@@ -125,51 +161,67 @@ export default function Laboratory({ onClose }: { onClose: () => void }) {
         }
         ctx.stroke()
       }
-      for (const pipe of state.world.pipes) {
+      for (const [i, pipe] of state.world.pipes.entries()) {
+        const prior = previousPipes[i] ?? pipe.x
+        const x = Math.abs(prior - pipe.x) > 10 ? pipe.x : prior + (pipe.x - prior) * blend
         ctx.fillStyle = light ? '#c8cce0' : '#252b42'
         ctx.strokeStyle = light ? '#6976a5' : '#626e9b'
         ctx.lineWidth = 1
-        ctx.fillRect(pipe.x, 0, 34, pipe.center - GAP / 2)
-        ctx.strokeRect(pipe.x, -1, 34, pipe.center - GAP / 2)
-        ctx.fillRect(pipe.x, pipe.center + GAP / 2, 34, HEIGHT)
-        ctx.strokeRect(pipe.x, pipe.center + GAP / 2, 34, HEIGHT)
+        ctx.fillRect(x, 0, 34, pipe.center - GAP / 2)
+        ctx.strokeRect(x, -1, 34, pipe.center - GAP / 2)
+        ctx.fillRect(x, pipe.center + GAP / 2, 34, HEIGHT)
+        ctx.strokeRect(x, pipe.center + GAP / 2, 34, HEIGHT)
       }
       ctx.fillStyle = light ? '#3c4d8a' : '#d9e0ff'
       ctx.shadowColor = '#a5b4fc'
       ctx.shadowBlur = 16
       ctx.beginPath()
-      ctx.arc(PLAYER_X, state.world.y, 5, 0, Math.PI * 2)
+      const y = previousY + (state.world.y - previousY) * blend
+      ctx.arc(PLAYER_X, y, 5, 0, Math.PI * 2)
       ctx.fill()
       ctx.shadowBlur = 0
-      if (time - lastUI > 100) {
-        setStats({
-          score: state.world.score,
-          episodes: state.learner.episodes,
-          best: state.best,
-          agentBest: state.learner.best,
-          epsilon: state.learner.epsilon,
-          history: [...state.learner.history],
-          dead: state.world.dead,
-        })
+      if (state.running && time - lastUI > 120) {
+        snapshot()
         lastUI = time
       }
       frame = requestAnimationFrame(draw)
     }
     frame = requestAnimationFrame(draw)
-    return () => cancelAnimationFrame(frame)
+    return () => {
+      cancelAnimationFrame(frame)
+      document.removeEventListener('visibilitychange', onVisibility)
+    }
   }, [mode, speed])
-  const start = () => {
+  const start = (jump = mode === 'human') => {
     const state = engine.current
-    if (state.world.dead) state.world = newWorld()
+    if (state.world.dead) {
+      state.world = newWorld()
+      setStats(s => ({ ...s, score: 0, dead: false }))
+    }
     state.running = true
-    state.flap = mode === 'human'
+    state.clockReset = true
+    state.flap = jump && mode === 'human'
+    setStarted(true)
     setRunning(true)
     if (mode === 'human') canvas.current?.focus({ preventScroll: true })
   }
   const flap = () => {
     if (mode !== 'human') return
-    if (!engine.current.running) start()
+    if (!engine.current.running) start(true)
     else engine.current.flap = true
+  }
+  const pause = () => {
+    engine.current.running = false
+    engine.current.flap = false
+    engine.current.clockReset = true
+    setRunning(false)
+  }
+  const restart = () => {
+    pause()
+    engine.current.world = newWorld()
+    setStarted(false)
+    setStats(s => ({ ...s, score: 0, dead: false }))
+    if (mode === 'human') canvas.current?.focus({ preventScroll: true })
   }
   const averages = stats.history.reduce<number[]>((all, _, i, history) => {
     if (i % 10 === 0) {
@@ -189,7 +241,14 @@ export default function Laboratory({ onClose }: { onClose: () => void }) {
     <dialog
       className="lab-dialog"
       ref={dialog}
-      onKeyDown={trapDialogFocus}
+      onKeyDown={(event) => {
+        trapDialogFocus(event)
+        if (mode !== 'human' || event.repeat || !['Space', 'ArrowUp', 'Enter'].includes(event.code)) return
+        const target = event.target as HTMLElement
+        if (target !== canvas.current && (target.closest('button, a, input, select, textarea') || event.code === 'Enter')) return
+        event.preventDefault()
+        flap()
+      }}
       onCancel={(event) => {
         event.preventDefault()
         onClose()
@@ -226,7 +285,11 @@ export default function Laboratory({ onClose }: { onClose: () => void }) {
               </button>
             ))}
           </div>
-          <div className="game-surface">
+          <div className="game-surface" onPointerDown={(event) => {
+            if ((event.target as HTMLElement).closest('button')) return
+            if (mode === 'human') { event.preventDefault(); canvas.current?.focus({ preventScroll: true }); flap() }
+          }}>
+            <div className="game-hud" aria-hidden="true"><span>Score <strong>{stats.score}</strong></span><span>Best <strong>{stats.best}</strong></span></div>
             <canvas
               ref={canvas}
               tabIndex={0}
@@ -236,29 +299,20 @@ export default function Laboratory({ onClose }: { onClose: () => void }) {
                   ? 'Particle game. Press Space or tap to flap.'
                   : 'Live agent simulation'
               }
-              onPointerDown={flap}
-              onKeyDown={(e) => {
-                if (e.code === 'Space' || e.code === 'Enter') {
-                  e.preventDefault()
-                  flap()
-                }
-              }}
             />
             {!running && (
               <div className="game-overlay">
                 <span>
                   {stats.dead && mode === 'human'
                     ? `Run complete · ${stats.score} gates`
-                    : mode === 'human'
-                      ? 'Find your way through.'
-                      : 'Learning starts with trying.'}
+                    : started ? 'Paused' : mode === 'human'
+                      ? 'Tap or press Space to fly.'
+                      : 'Ready when you are.'}
                 </span>
-                <button className="primary-btn" onClick={start}>
-                  {mode === 'human'
-                    ? 'Play · Space or tap'
-                    : mode === 'train'
-                      ? 'Start training'
-                      : 'Watch learned policy'}
+                <button className="primary-btn" onClick={() => start()}>
+                  <Play size={16} /> {stats.dead && mode === 'human' ? 'Try again'
+                    : started ? 'Resume'
+                    : mode === 'human' ? 'Play' : mode === 'train' ? 'Start training' : 'Watch agent'}
                 </button>
               </div>
             )}
@@ -266,22 +320,15 @@ export default function Laboratory({ onClose }: { onClose: () => void }) {
           <div className="game-controls">
             <span>
               {mode === 'human'
-                ? 'Space / tap to rise · avoid the contours'
+                ? 'Space / ↑ / tap to rise · avoid the gates'
                 : mode === 'train'
                   ? 'Exploration on · Q-table updates live'
                   : 'Exploration off · current learned policy'}
             </span>
-            <button
-              onClick={() => {
-                if (!engine.current.running) start()
-                else {
-                  engine.current.running = false
-                  setRunning(false)
-                }
-              }}
-            >
-              {running ? 'Pause' : 'Resume'}
-            </button>
+            <div className="game-buttons">
+              <button onClick={() => running ? pause() : start()}>{running ? <Pause size={14} /> : <Play size={14} />}{running ? 'Pause' : started && !stats.dead ? 'Resume' : 'Start'}</button>
+              <button onClick={restart} title="Restart current run" aria-label="Restart current run"><RotateCcw size={15} /></button>
+            </div>
           </div>
           {mode === 'train' && (
             <label className="speed-control">
@@ -293,7 +340,7 @@ export default function Laboratory({ onClose }: { onClose: () => void }) {
                 value={speed}
                 onChange={(e) => setSpeed(Number(e.target.value))}
               />
-              <span>{speed * 5} steps/frame</span>
+              <span>Up to {(speed * 5 * 60).toLocaleString()} steps/sec</span>
             </label>
           )}
         </div>
@@ -308,7 +355,7 @@ export default function Laboratory({ onClose }: { onClose: () => void }) {
               <strong>{stats.episodes.toLocaleString()}</strong>
             </div>
             <div>
-              <span>Your best</span>
+              <span>Human best</span>
               <strong>{stats.best}</strong>
             </div>
             <div>

@@ -49,3 +49,17 @@ console.log(
     greedyMean: scores.reduce((a, b) => a + b, 0) / scores.length,
   }),
 )
+
+const gentle = newWorld(() => 0)
+assert(Math.abs(gentle.pipes[0].center - 160) <= 24, 'First gate must be close to the center')
+assert(gentle.pipes.every((p, i, all) => i === 0 || Math.abs(p.center - all[i-1].center) <= 60), 'Gates must have bounded vertical changes')
+const human = newWorld(() => 0.5)
+const initial = human.y
+step(human, true, () => 0.5)
+assert(human.y < initial, 'A flap must immediately move the player upward')
+for (let i = 0; i < 500 && !human.dead; i++) {
+  const next = human.pipes.find(p => p.x + 34 >= 94)
+  step(human, human.y > (next?.center ?? 160) + 8 && human.velocity > 0, () => 0.5)
+}
+assert(human.score >= 2, 'A simple timed flap policy should pass multiple gates')
+console.log('Arcade responsiveness and gate checks passed')

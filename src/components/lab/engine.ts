@@ -1,6 +1,6 @@
 export const WIDTH = 480,
   HEIGHT = 320,
-  GAP = 112,
+  GAP = 136,
   PLAYER_X = 100
 export type Pipe = { x: number; center: number; passed: boolean }
 export type World = {
@@ -11,15 +11,18 @@ export type World = {
   dead: boolean
   ticks: number
 }
+function nextCenter(previous: number, random: () => number) {
+  return Math.max(82, Math.min(HEIGHT - 82, previous + (random() - 0.5) * 120))
+}
 export function newWorld(random = Math.random): World {
+  let center = HEIGHT / 2
   return {
     y: HEIGHT / 2,
     velocity: 0,
-    pipes: [0, 1, 2].map((i) => ({
-      x: 310 + i * 200,
-      center: 80 + random() * 160,
-      passed: false,
-    })),
+    pipes: [0, 1, 2].map((i) => {
+      center = i === 0 ? HEIGHT / 2 + (random() - 0.5) * 48 : nextCenter(center, random)
+      return { x: 265 + i * 200, center, passed: false }
+    }),
     score: 0,
     dead: false,
     ticks: 0,
@@ -28,12 +31,12 @@ export function newWorld(random = Math.random): World {
 export function step(world: World, flap: boolean, random = Math.random) {
   if (world.dead) return 0
   if (flap) world.velocity = -4.1
-  world.velocity = Math.min(7, world.velocity + 0.24)
+  world.velocity = Math.min(7, world.velocity + 0.23)
   world.y += world.velocity
   world.ticks++
   let reward = 0.1
   for (const pipe of world.pipes) {
-    pipe.x -= 2.3
+    pipe.x -= 2.1
     if (!pipe.passed && pipe.x + 34 < PLAYER_X - 5) {
       pipe.passed = true
       world.score++
@@ -52,7 +55,7 @@ export function step(world: World, flap: boolean, random = Math.random) {
     world.pipes.shift()
     world.pipes.push({
       x: world.pipes[world.pipes.length - 1].x + 200,
-      center: 80 + random() * 160,
+      center: nextCenter(world.pipes[world.pipes.length - 1].center, random),
       passed: false,
     })
   }
