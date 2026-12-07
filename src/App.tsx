@@ -1,6 +1,7 @@
 import {
   ArrowDown,
   ArrowUpRight,
+  UserRound,
   Github,
   Linkedin,
   Mail,
@@ -9,6 +10,7 @@ import {
 import { MotionConfig, motion } from 'framer-motion'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { Research } from './components/Research'
+import { AboutDialog } from './components/AboutDialog'
 import { articles, articleDate, articleHref } from './data/articles'
 import ResumeViewer from './components/resume/ResumeViewer'
 import './components/reader.css'
@@ -26,7 +28,7 @@ import { liveProjects, liveWriting } from './data/liveContent'
 const GITHUB_USER = 'bhargav-chataut'
 const MEDIUM_USER = 'bhargavchataut101'
 
-function PortfolioHome() {
+function PortfolioHome({ onAbout }: { onAbout: () => void }) {
   const [labOpen, setLabOpen] = useState(false)
   const [archiveOpen, setArchiveOpen] = useState(false)
   const displayProjects = projects.map((project) => {
@@ -59,7 +61,7 @@ function PortfolioHome() {
   return (
     <div id="top">
       <main>
-        <section className="hero shell">
+        <section className="hero shell profile-hero" id="about">
           <motion.div
             className="hero-main"
             initial={{ opacity: 0, y: 18 }}
@@ -67,22 +69,19 @@ function PortfolioHome() {
             transition={{ duration: 0.65 }}
           >
             <p className="eyebrow">AI/ML Engineer</p>
-            <h1>
-              Bhargav
-              <br />
-              Chataut
-            </h1>
+            <h1>Bhargav Chataut</h1>
             <p className="hero-statement">
               Exploring how intelligent systems
               <br className="desktop-break" /> <em>learn, imagine, and act.</em>
             </p>
+            <p className="hero-bio">Computer Science student at the University of Southern Mississippi, building machine learning systems and exploring world models and embodied AI.</p>
             <div className="hero-actions">
               <a className="primary-btn" href="#work">
                 Explore my work <ArrowDown size={16} />
               </a>
-              <a className="text-btn" href="#contact">
-                Get in touch <ArrowUpRight size={16} />
-              </a>
+              <button className="text-btn hero-about-button" type="button" onClick={onAbout} aria-haspopup="dialog">
+                <UserRound size={16} /> More about me <ArrowUpRight size={14} />
+              </button>
             </div>
             <div className="hero-socials">
               <a
@@ -192,58 +191,6 @@ function PortfolioHome() {
           </div>
         </section>
 
-        <section className="section soft-section" id="about">
-          <div className="shell about-grid">
-            <div className="about-person">
-              <div className="campus-involvement">
-                <h3>On campus</h3>
-                <p>
-                  F.L.I.G.H.T. Ambassador and Badminton Club Treasurer at the
-                  University of Southern Mississippi.
-                </p>
-              </div>
-            </div>
-            <div className="about-details">
-              <SectionHeading title="A little about me" />
-              <p className="about-copy">
-                I’m a Computer Science student at the University of Southern
-                Mississippi focused on machine learning, world models, and
-                software engineering. I’m especially interested in how
-                intelligent systems learn useful representations of the
-                world and how those ideas translate into working systems.
-              </p>
-              <p className="about-copy">
-                I learn best by implementing ideas from first principles,
-                testing them carefully, and documenting what I learn. My work
-                spans deep learning, retrieval systems, computer vision, and
-                full stack software, with an increasing focus on world model
-                research and embodied AI.
-              </p>
-              <div className="skills-card">
-                <h3>Tools I work with</h3>
-                <div className="skill-cloud">
-                  {[
-                    'Python',
-                    'PyTorch',
-                    'scikit-learn',
-                    'FastAPI',
-                    'React',
-                    'TypeScript',
-                    'SQL',
-                    'Docker',
-                    'Azure',
-                    'Streamlit',
-                    'OpenCV',
-                    'Git',
-                  ].map((skill) => (
-                    <span key={skill}>{skill}</span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
         <section className="contact shell" id="contact">
           <div className="contact-intro">
             <p className="eyebrow">Contact</p>
@@ -310,6 +257,7 @@ function PortfolioHome() {
 export default function App() {
   const [hash, setHash] = useState(() => location.hash)
   const [resumeOpen, setResumeOpen] = useState(false)
+  const [aboutOpen, setAboutOpen] = useState(false)
   useEffect(() => {
     const update = () => setHash(location.hash)
     window.addEventListener('hashchange', update)
@@ -318,7 +266,7 @@ export default function App() {
   const route = hash.match(/^#\/writing\/([^/]+)(?:\/([^/]+))?$/)
   return (
     <MotionConfig reducedMotion="user">
-      <Nav onResume={() => setResumeOpen(true)} />
+      <Nav onResume={() => setResumeOpen(true)} onAbout={() => setAboutOpen(true)} />
       <Suspense
         fallback={
           <main className="shell reader-missing" role="status">
@@ -329,10 +277,11 @@ export default function App() {
         {route ? (
           <ArticleReader slug={route[1]} section={route[2]} />
         ) : (
-          <PortfolioHome />
+          <PortfolioHome onAbout={() => setAboutOpen(true)} />
         )}
       </Suspense>
       {resumeOpen && <ResumeViewer onClose={() => setResumeOpen(false)} />}
+      {aboutOpen && <AboutDialog onClose={() => setAboutOpen(false)} />}
     </MotionConfig>
   )
 }
