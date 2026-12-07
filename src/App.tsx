@@ -218,6 +218,7 @@ function PortfolioHome({ onAbout }: { onAbout: () => void }) {
         </div>
       </main>
 
+      <div className="section-band band-contact">
       <footer className="footer shell">
         <span>© 2026 Bhargav Chataut</span>
         <div className="footer-socials">
@@ -247,6 +248,7 @@ function PortfolioHome({ onAbout }: { onAbout: () => void }) {
           </a>
         </div>
       </footer>
+      </div>
       {labOpen && (
         <Suspense
           fallback={
