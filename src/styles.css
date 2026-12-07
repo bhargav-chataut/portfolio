@@ -1363,7 +1363,7 @@ em {
 .experience-identity .experience-role { margin: 0; }
 .experience-identity .experience-period { display: block; margin-top: 4px; }
 .experience-text { grid-row: auto; grid-column: auto; }
-.archive-toggle { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; padding: 18px 0; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--blue); text-align: left; font-size: 14px; }
+.archive-toggle { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; padding: 18px 0; border: 0; background: transparent; color: var(--blue); text-align: left; font-size: 14px; }
 .archive-arrow { transition: transform .25s; }
 .archive-arrow.open { transform: rotate(180deg); }
 .about-grid { grid-template-columns: minmax(0,1fr) minmax(0,2fr); }

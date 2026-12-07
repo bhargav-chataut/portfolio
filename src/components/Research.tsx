@@ -2,7 +2,7 @@ export function Research() {
   return (
     <section className="section shell research" id="research">
       <div className="section-heading">
-        <h2>Research interests</h2>
+        <h2>Research</h2>
       </div>
       <div className="research-grid">
         <div>

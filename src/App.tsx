@@ -210,13 +210,13 @@ function PortfolioHome({ onResume }: { onResume: () => void }) {
                 Mississippi focused on machine learning, world models, and
                 software engineering. I’m especially interested in how
                 intelligent systems learn useful representations of the
-                world—and how those ideas translate into working systems.
+                world and how those ideas translate into working systems.
               </p>
               <p className="about-copy">
                 I learn best by implementing ideas from first principles,
                 testing them carefully, and documenting what I learn. My work
                 spans deep learning, retrieval systems, computer vision, and
-                full-stack software, with an increasing focus on world-model
+                full stack software, with an increasing focus on world model
                 research and embodied AI.
               </p>
               <div className="skills-card">
