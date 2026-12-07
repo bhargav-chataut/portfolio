@@ -1,4 +1,5 @@
-import { Menu, Moon, Sun, X } from 'lucide-react'
+import { Download, Eye, Menu, Moon, Sun, X } from 'lucide-react'
+import { resumeUrl } from './resume/ResumeViewer'
 import { useEffect, useState } from 'react'
 const links = [
   { href: 'about', label: 'About' },
@@ -42,9 +43,6 @@ export function Nav({ onResume }: { onResume: () => void }) {
               {link.label}
             </a>
           ))}
-          <button className="resume-link" onClick={onResume}>
-            Résumé
-          </button>
         </div>
         <div className="nav-actions">
           <button
@@ -63,6 +61,12 @@ export function Nav({ onResume }: { onResume: () => void }) {
           >
             {open ? <X /> : <Menu />}
           </button>
+          <div className="nav-resume">
+            <button className="nav-resume-preview" onClick={() => { setOpen(false); onResume() }} aria-label="Preview résumé" title="Preview résumé"><Eye size={17} /></button>
+            <a className="nav-resume-download" href={resumeUrl} download="Bhargav_Chataut_Resume.pdf" aria-label="Download résumé" title="Download résumé">
+              <Download size={16} /><span>Download résumé</span>
+            </a>
+          </div>
         </div>
       </nav>
       {open && (
@@ -76,15 +80,6 @@ export function Nav({ onResume }: { onResume: () => void }) {
               {link.label}
             </a>
           ))}
-          <button
-            className="resume-link"
-            onClick={() => {
-              setOpen(false)
-              onResume()
-            }}
-          >
-            Résumé
-          </button>
         </div>
       )}
     </header>

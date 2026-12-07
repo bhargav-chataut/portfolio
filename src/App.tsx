@@ -27,7 +27,7 @@ import { liveProjects, liveWriting } from './data/liveContent'
 const GITHUB_USER = 'bhargav-chataut'
 const MEDIUM_USER = 'bhargavchataut101'
 
-function PortfolioHome({ onResume }: { onResume: () => void }) {
+function PortfolioHome() {
   const [labOpen, setLabOpen] = useState(false)
   const [archiveOpen, setArchiveOpen] = useState(false)
   const displayProjects = projects.map((project) => {
@@ -108,9 +108,6 @@ function PortfolioHome({ onResume }: { onResume: () => void }) {
               >
                 Medium
               </a>
-              <button className="resume-link" onClick={onResume}>
-                Résumé
-              </button>
             </div>
           </motion.div>
           <PortraitPortal open={labOpen} onOpen={() => setLabOpen(true)} />
@@ -337,7 +334,7 @@ export default function App() {
         {route ? (
           <ArticleReader slug={route[1]} section={route[2]} />
         ) : (
-          <PortfolioHome onResume={() => setResumeOpen(true)} />
+          <PortfolioHome />
         )}
       </Suspense>
       {resumeOpen && <ResumeViewer onClose={() => setResumeOpen(false)} />}

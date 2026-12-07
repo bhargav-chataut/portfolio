@@ -1388,3 +1388,15 @@ em {
 }
 @media (max-width: 540px) { .projects-grid { grid-template-columns: 1fr; } .curated-card .project-content { padding-top: 16px; } .hero-socials { font-size: 13px; } .footer-socials { gap: 12px; } }
 @media (prefers-reduced-motion: reduce) { .portrait-spin,.portrait-spark,.archive-arrow { transition: none; } }
+
+/* Resume controls stay at the top-right, including mobile. */
+.nav-actions { align-items:center; flex-shrink:0; }
+.nav-resume { display:inline-flex; align-items:stretch; border:1px solid var(--line); border-radius:7px; overflow:hidden; }
+.nav-resume-preview,.nav-resume-download { display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:38px; padding:0 11px; font-size:12px; white-space:nowrap; }
+.nav-resume-preview { background:transparent; color:var(--text); border:0; border-right:1px solid var(--line); }
+.nav-resume-download { background:var(--button); color:var(--button-text); font-weight:600; }
+.nav-resume-download:hover { color:var(--button-text); filter:brightness(1.08); }
+.nav-resume-preview:hover { color:var(--blue); }
+.nav-resume :focus-visible { outline-offset:-3px; }
+@media(max-width:1000px) { .nav-resume-download span { display:none; } }
+@media(max-width:420px) { .nav-resume-preview,.nav-resume-download { padding-inline:8px; } .nav-actions { gap:6px; } }
