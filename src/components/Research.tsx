@@ -29,15 +29,17 @@ export function Research({ onOpenLab }: { onOpenLab: () => void }) {
         <div className="quick-lab-card">
           <div className="quick-lab-top"><FlaskConical size={19} /><span>Quick Lab</span></div>
           <div className="quick-lab-visual" aria-hidden="true">
-            <svg viewBox="0 0 320 100" fill="none">
-              <path d="M0 25H320M0 50H320M0 75H320" stroke="currentColor" opacity=".09" />
-              <path d="M0 70Q30 45 60 62T120 48T180 60T240 32T320 39" stroke="currentColor" strokeDasharray="3 5" opacity=".5"/>
-              <g fill="currentColor" opacity=".22"><rect x="80" width="18" height="35" rx="3"/><rect x="80" y="82" width="18" height="18" rx="3"/><rect x="186" width="18" height="17" rx="3"/><rect x="186" y="64" width="18" height="36" rx="3"/><rect x="280" width="18" height="32" rx="3"/><rect x="280" y="79" width="18" height="21" rx="3"/></g>
-              <circle cx="48" cy="59" r="7" fill="currentColor" />
+            <svg viewBox="0 0 320 120" fill="none">
+              <rect width="320" height="120" rx="6" fill="#14202a"/>
+              {Array.from({length:8},(_,i)=><path key={i} d={`M${i*40} 0V120`} stroke="#91a5b9" opacity=".13"/>)}
+              {[30,60,90].map(y=><path key={y} d={`M0 ${y}H320`} stroke="#91a5b9" opacity=".13"/>)}
+              <path d="M48 87Q104 84 145 45T275 28" stroke="#35c7a0" strokeWidth="2.5"/>
+              <path d="M48 87Q109 84 158 57T275 50" stroke="#a5a4fc" strokeWidth="2" strokeDasharray="5 4"/>
+              <circle cx="48" cy="87" r="5" fill="#f2f0eb"/><circle cx="275" cy="28" r="4" fill="#35c7a0"/><circle cx="275" cy="50" r="4" fill="#a5a4fc"/>
             </svg>
           </div>
-          <h3>Learning arcade</h3>
-          <p>Play a simple game, train a Q-learning agent, and watch its performance improve through trial and error.</p>
+          <h3>World model playground</h3>
+          <p>Move an agent, learn its dynamics from observations, and compare predicted futures with the actual environment.</p>
           <button type="button" className="primary-btn quick-lab-button" onClick={onOpenLab}><Play size={15} /> Open Quick Lab</button>
         </div>
       </div>

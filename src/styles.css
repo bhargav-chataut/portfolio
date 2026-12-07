@@ -1441,3 +1441,19 @@ em {
 .profile-skills span { border:1px solid var(--line); border-radius:5px; background:var(--soft); font-size:12px; padding:6px 10px; color:var(--muted); }
 @media(max-width:760px) { .profile-hero { grid-template-columns:1fr; gap:24px; padding-block:44px 38px; } .profile-hero .portrait-stage { justify-self:start; width:150px; grid-row:1; } .profile-hero h1 { font-size:clamp(48px,10vw,76px); margin-block:14px; } .profile-hero .hero-bio { font-size:15px; } .profile-hero .hero-statement { font-size:21px; } .mobile-menu .nav-about { font-size:inherit; } }
 @media(max-width:480px) { .profile-facts { grid-template-columns:1fr; } .profile-dialog-identity img { width:48px; height:48px; } .profile-dialog-identity { gap:10px; } }
+
+/* Full-width tonal chapters: the content width remains consistent throughout. */
+.section-band { background:var(--band,var(--bg)); }
+.band-hero { --band:#101114; }
+.band-work { --band:#171b23; --line:#303743; --soft:#1d222c; }
+.band-experience { --band:#141918; --line:#2c3834; --soft:#1b2420; }
+.band-research { --band:#1b1923; --line:#373344; --soft:#242230; }
+.band-writing { --band:#151b25; --line:#303747; --soft:#1c2532; border:0; }
+.band-contact { --band:#181616; --line:#383030; --soft:#221e1e; }
+:root[data-theme=light] .band-hero { --band:#f2f0eb; }
+:root[data-theme=light] .band-work { --band:#e7edf4; --line:#cbd4e0; --soft:#eff3f8; }
+:root[data-theme=light] .band-experience { --band:#e8ede5; --line:#ccd7c9; --soft:#f0f4ed; }
+:root[data-theme=light] .band-research { --band:#ece8f2; --line:#d6cde2; --soft:#f4f0f8; }
+:root[data-theme=light] .band-writing { --band:#e5edf0; --line:#cbd9df; --soft:#eff4f6; }
+:root[data-theme=light] .band-contact { --band:#eee8e1; --line:#d8cdc2; --soft:#f5efe9; }
+.section-band { --bg:var(--band); }

@@ -61,7 +61,7 @@ function PortfolioHome({ onAbout }: { onAbout: () => void }) {
   return (
     <div id="top">
       <main>
-        <section className="hero shell profile-hero" id="about">
+        <div className="section-band band-hero">\n        <section className="hero shell profile-hero" id="about">
           <motion.div
             className="hero-main"
             initial={{ opacity: 0, y: 18 }}
@@ -112,8 +112,8 @@ function PortfolioHome({ onAbout }: { onAbout: () => void }) {
             <img className="hero-portrait" src={`${import.meta.env.BASE_URL}portrait/bhargav-chataut.jpg`}
               alt="Bhargav Chataut" fetchPriority="high" decoding="async" />
           </div>
-        </section>
-        <section className="section shell" id="work">
+        </section>\n        </div>
+        <div className="section-band band-work">\n        <section className="section shell" id="work">
           <SectionHeading title="Selected work" />
           <div className="projects-grid">
             {displayProjects.map((p) => (
@@ -128,20 +128,20 @@ function PortfolioHome({ onAbout }: { onAbout: () => void }) {
           >
             View GitHub profile <ArrowUpRight size={16} />
           </a>
-        </section>
+        </section>\n        </div>
 
-        <section className="section shell" id="experience">
+        <div className="section-band band-experience">\n        <section className="section shell" id="experience">
           <SectionHeading title="Experience" />
           <div className="experience-list">
             {experience.map((item) => (
               <ExperienceItem key={item.org} {...item} />
             ))}
           </div>
-        </section>
+        </section>\n        </div>
 
-        <Research onOpenLab={() => setLabOpen(true)} />
+        <div className="section-band band-research"><Research onOpenLab={() => setLabOpen(true)} /></div>
 
-        <section className="section soft-section" id="writing">
+        <section className="section soft-section section-band band-writing" id="writing">
           <div className="shell">
             <SectionHeading title="Writing" />
             <div className="writing-list">
@@ -191,7 +191,7 @@ function PortfolioHome({ onAbout }: { onAbout: () => void }) {
           </div>
         </section>
 
-        <section className="contact shell" id="contact">
+        <div className="section-band band-contact">\n        <section className="contact shell" id="contact">
           <div className="contact-intro">
             <p className="eyebrow">Contact</p>
             <h2>Let’s connect</h2>
@@ -207,7 +207,7 @@ function PortfolioHome({ onAbout }: { onAbout: () => void }) {
             </a>
           </div>
           <ContactForm />
-        </section>
+        </section>\n        </div>
       </main>
 
       <footer className="footer shell">

@@ -1,0 +1,16 @@
+export type Action='up'|'down'|'left'|'right'|'coast'
+export type State={x:number;y:number;vx:number;vy:number}
+export type Transition={state:State;action:Action;next:State}
+export type Model={weights:number[][];used:number}
+export const ACTIONS:Record<Action,[number,number]>
+export function initialState():State
+export function terrain(x:number,y:number):number
+export function actualStep(s:State,a:Action):State
+export function transition(s:State,a:Action):Transition
+export function fit(samples:Transition[]):Model|null
+export function predictedStep(s:State,a:Action,m:Model|null):State
+export function rollout(s:State,a:Action,h:number,m:Model|null):{actual:State[];predicted:State[]}
+export function rng(seed?:number):()=>number
+export function explore(count:number,random?:()=>number):Transition[]
+export function positionError(a:State,b:State):number
+export function evaluate(m:Model|null,samples:Transition[]):number
