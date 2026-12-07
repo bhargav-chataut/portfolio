@@ -2,12 +2,7 @@ export function Research() {
   return (
     <section className="section shell research" id="research">
       <div className="section-heading">
-        <span>Research interests</span>
-        <h2>
-          Learning a world.
-          <br />
-          <em>Then acting in it.</em>
-        </h2>
+        <h2>Research interests</h2>
       </div>
       <div className="research-grid">
         <div>
@@ -21,13 +16,21 @@ export function Research() {
             implementation: learning representations, predicting dynamics, and
             testing how those predictions inform decisions.
           </p>
+          <p>
+            Currently, I’m reimplementing Ha &amp; Schmidhuber’s{' '}
+            <a href="https://arxiv.org/abs/1803.10122" target="_blank" rel="noreferrer">
+              World Models (2018)
+            </a>{' '}
+            from scratch, starting with the VAE and progressing toward learned
+            dynamics and a controller.
+          </p>
           <a
             className="inline-link"
             href="https://github.com/bhargav-chataut/world_model_2018"
             target="_blank"
             rel="noreferrer"
           >
-            Follow my World Models implementation
+            View implementation
           </a>
         </div>
         <div

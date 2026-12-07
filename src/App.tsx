@@ -111,46 +111,17 @@ function PortfolioHome({ onResume }: { onResume: () => void }) {
               </button>
             </div>
           </motion.div>
-          <Landscape />
+          <div className="hero-visual">
+            <Landscape />
+            <img
+              className="hero-portrait"
+              src={`${import.meta.env.BASE_URL}portrait/bhargav-chataut.jpg`}
+              alt="Bhargav Chataut in front of a brick wall"
+              fetchPriority="high"
+              decoding="async"
+            />
+          </div>
         </section>
-        <section className="currently shell" aria-label="Currently">
-          <motion.aside
-            className="now-card"
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.12 }}
-          >
-            <span className="now-label">Currently</span>
-            <h2>
-              Reimplementing
-              <br />
-              <em>World Models</em>
-            </h2>
-            <p>
-              I’m reimplementing Ha & Schmidhuber’s 2018{' '}
-              <strong>World Models</strong> paper from scratch, working through
-              the VAE, MDN-RNN, and controller to understand the architecture
-              through implementation and experimentation.
-            </p>
-            <div className="now-links">
-              <a
-                href="https://github.com/bhargav-chataut/world_model_2018"
-                target="_blank"
-                rel="noreferrer"
-              >
-                View the repo <Github size={15} />
-              </a>
-              <a
-                href="https://arxiv.org/abs/1803.10122"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Read the paper <ArrowUpRight size={15} />
-              </a>
-            </div>
-          </motion.aside>
-        </section>
-
         <section className="section shell" id="work">
           <SectionHeading title="Selected work" />
           <div className="projects-grid">
@@ -169,7 +140,7 @@ function PortfolioHome({ onResume }: { onResume: () => void }) {
         </section>
 
         <section className="section shell" id="experience">
-          <SectionHeading title="Professional experience" />
+          <SectionHeading title="Experience" />
           <div className="experience-list">
             {experience.map((item) => (
               <ExperienceItem key={item.org} {...item} />
@@ -236,12 +207,6 @@ function PortfolioHome({ onResume }: { onResume: () => void }) {
         <section className="section soft-section" id="about">
           <div className="shell about-grid">
             <div className="about-person">
-              <img
-                className="about-portrait"
-                src={`${import.meta.env.BASE_URL}portrait/bhargav-chataut.jpg`}
-                alt="Bhargav Chataut standing in front of a brick wall"
-                loading="lazy"
-              />
               <div className="campus-involvement">
                 <h3>On campus</h3>
                 <p>

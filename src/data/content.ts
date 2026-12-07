@@ -7,7 +7,7 @@ export const projects: Project[] = [
     name: 'World Models',
     repo: 'world_model_2018',
     blurb:
-      'Visual world modeling for CarRacing: a VAE learns compact representations of the environment, with an MDN-RNN planned to model future latent dynamics.',
+      'Reimplementing Ha & Schmidhuber’s World Models (2018) in CarRacing. The VAE learns compact visual representations and has been implemented and evaluated; the MDN-RNN dynamics model and controller are the next stages.',
     href: 'https://github.com/bhargav-chataut/world_model_2018',
     image: 'projects/world-models-reconstructions.png',
     imageAlt:
@@ -26,6 +26,7 @@ export const projects: Project[] = [
     blurb:
       'An AI-assisted maritime decision platform exploring ways to reduce energy costs and emissions. The prototype compares fleet electrification and charging schedules using explicit, simulated planning assumptions.',
     href: 'https://github.com/bhargav-chataut/PortPowerAI',
+    live: 'https://port-power-ai-nu.vercel.app',
     image: 'projects/portpower-demo.png',
     imageAlt:
       'PortPower AI’s original offline demo with a port layout, charging controls, and simulated energy estimates',

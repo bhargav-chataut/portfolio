@@ -24,7 +24,7 @@ function ProjectLinks({ project }: { project: Project }) {
       </a>
       {project.live && (
         <a href={project.live} target="_blank" rel="noreferrer">
-          <ExternalLink size={16} /> Live app
+          <ExternalLink size={16} /> Live demo
         </a>
       )}
       {project.demo && (
@@ -69,42 +69,9 @@ export function ProjectCard({
   project: Project
   index: number
 }) {
-  if (index === 0)
-    return (
-      <article
-        className="project-card project-world"
-        aria-labelledby="world-models-title"
-      >
-        <header className="world-heading">
-          <div>
-            <h3 id="world-models-title">{project.name}</h3>
-            <p className="world-subtitle">
-              Learning to see before learning to predict.
-            </p>
-          </div>
-          <div>
-            <p>{project.blurb}</p>
-            <ProjectLinks project={project} />
-          </div>
-        </header>
-        <div className="world-gallery">
-          <ProjectFigure
-            image={project.image}
-            alt={project.imageAlt}
-            caption={project.caption}
-          />
-          <ProjectFigure
-            image={project.secondaryImage!}
-            alt={project.secondaryAlt!}
-            caption={project.secondaryCaption!}
-          />
-        </div>
-        <p className="project-status">{project.status}</p>
-      </article>
-    )
   return (
     <article
-      className={`project-card ${index < 3 ? 'project-feature' : 'project-compact'} ${index === 2 ? 'project-reverse' : ''}`}
+      className={`project-card ${index < 3 ? 'project-feature' : 'project-compact'} ${index === 0 || index === 2 ? 'project-reverse' : ''}`}
       aria-labelledby={`project-${project.repo}`}
     >
       <ProjectFigure
