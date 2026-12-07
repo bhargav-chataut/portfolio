@@ -61,7 +61,7 @@ function PortfolioHome({ onAbout }: { onAbout: () => void }) {
   return (
     <div id="top">
       <main>
-        <div className="section-band band-hero">
+        <div className="section-band floor-one">
         <section className="hero shell profile-hero" id="about">
           <motion.div
             className="hero-main"
@@ -114,8 +114,6 @@ function PortfolioHome({ onAbout }: { onAbout: () => void }) {
               alt="Bhargav Chataut" fetchPriority="high" decoding="async" />
           </div>
         </section>
-        </div>
-        <div className="section-band band-work">
         <section className="section shell" id="work">
           <SectionHeading title="Selected work" />
           <div className="projects-grid">
@@ -134,7 +132,7 @@ function PortfolioHome({ onAbout }: { onAbout: () => void }) {
         </section>
         </div>
 
-        <div className="section-band band-experience">
+        <div className="section-band floor-two">
         <section className="section shell" id="experience">
           <SectionHeading title="Experience" />
           <div className="experience-list">
@@ -143,11 +141,11 @@ function PortfolioHome({ onAbout }: { onAbout: () => void }) {
             ))}
           </div>
         </section>
+        <Research onOpenLab={() => setLabOpen(true)} />
         </div>
 
-        <div className="section-band band-research"><Research onOpenLab={() => setLabOpen(true)} /></div>
-
-        <section className="section soft-section section-band band-writing" id="writing">
+        <div className="section-band floor-three">
+        <section className="section" id="writing">
           <div className="shell">
             <SectionHeading title="Writing" />
             <div className="writing-list">
@@ -197,7 +195,6 @@ function PortfolioHome({ onAbout }: { onAbout: () => void }) {
           </div>
         </section>
 
-        <div className="section-band band-contact">
         <section className="contact shell" id="contact">
           <div className="contact-intro">
             <p className="eyebrow">Contact</p>
@@ -215,10 +212,10 @@ function PortfolioHome({ onAbout }: { onAbout: () => void }) {
           </div>
           <ContactForm />
         </section>
-        </div>
+      </div>
       </main>
 
-      <div className="section-band band-contact">
+      <div className="section-band floor-three">
       <footer className="footer shell">
         <span>© 2026 Bhargav Chataut</span>
         <div className="footer-socials">

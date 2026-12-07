@@ -1443,14 +1443,16 @@ em {
 @media(max-width:480px) { .profile-facts { grid-template-columns:1fr; } .profile-dialog-identity img { width:48px; height:48px; } .profile-dialog-identity { gap:10px; } }
 
 
-/* Three continuous floors, with restrained textures and unified typography. */
-.section-band{border:0;background-color:var(--floor);background-image:var(--texture);background-size:var(--texture-size);background-position:top center}
-.band-hero,.band-work{--floor:#101114;--texture:radial-gradient(ellipse at 80% 0%,#9aa9c909,transparent 65%);--texture-size:100% 700px;background-repeat:no-repeat}
-.band-experience,.band-research{--floor:#171b20;--texture:radial-gradient(circle,#8fa3b018 .65px,transparent .85px);--texture-size:20px 20px}
-.band-writing,.band-contact{--floor:#1d1c20;--texture:repeating-linear-gradient(125deg,transparent 0 16px,#d6c7bb06 16px 17px);--texture-size:auto}
-:root[data-theme=light] .band-hero,:root[data-theme=light] .band-work{--floor:#f2f0eb;--texture:radial-gradient(ellipse at 80% 0%,#b1a48b12,transparent 65%)}
-:root[data-theme=light] .band-experience,:root[data-theme=light] .band-research{--floor:#e8eeec;--texture:radial-gradient(circle,#526b671b .65px,transparent .85px)}
-:root[data-theme=light] .band-writing,:root[data-theme=light] .band-contact{--floor:#eae5df;--texture:repeating-linear-gradient(125deg,transparent 0 16px,#84766b09 16px 17px)}
-/* Keep transitions within each floor close, with extra space at chapter boundaries. */
-.band-hero .hero{padding-bottom:clamp(40px,5vw,75px)}
-.band-work .section,.band-research .section,.band-contact .contact{padding-top:clamp(44px,6vw,88px)}
+/* Exactly three page-wide floors. Each background is painted once per chapter. */
+:root{--floor-one:#101114;--floor-two:#171b20;--floor-three:#1d1c20;--nav:var(--floor-one)}
+:root[data-theme=light]{--floor-one:#f2f0eb;--floor-two:#e8eeec;--floor-three:#eae5df;--nav:var(--floor-one)}
+.section-band{width:100%;display:flow-root;border:0;background-color:var(--floor);background-image:var(--texture);background-size:var(--texture-size);background-position:top center}
+.floor-one{--floor:var(--floor-one);--texture:none;--texture-size:auto}
+.floor-two{--floor:var(--floor-two);--texture:radial-gradient(circle,#8fa3b00d .65px,transparent .85px);--texture-size:20px 20px}
+.floor-three{--floor:var(--floor-three);--texture:repeating-linear-gradient(125deg,transparent 0 16px,#d6c7bb04 16px 17px);--texture-size:auto}
+:root[data-theme=light] .floor-two{--texture:radial-gradient(circle,#526b670f .65px,transparent .85px)}
+:root[data-theme=light] .floor-three{--texture:repeating-linear-gradient(125deg,transparent 0 16px,#84766b05 16px 17px)}
+.floor-one .hero{padding-bottom:clamp(40px,5vw,75px)}
+.floor-one #work,.floor-two #research,.floor-three .contact{padding-top:clamp(44px,6vw,88px)}
+.section-band>section{background:transparent}
+#top{background:var(--floor-three)}
