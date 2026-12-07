@@ -39,7 +39,7 @@ export function Research({ onOpenLab }: { onOpenLab: () => void }) {
             </svg>
           </div>
           <h3>World model playground</h3>
-          <p>Move an agent, learn its dynamics from observations, and compare predicted futures with the actual environment.</p>
+          <p>Drive a virtual rover, train its dynamics model, and compare real and imagined worlds side by side.</p>
           <button type="button" className="primary-btn quick-lab-button" onClick={onOpenLab}><Play size={15} /> Open Quick Lab</button>
         </div>
       </div>

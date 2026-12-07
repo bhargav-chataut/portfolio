@@ -1442,7 +1442,15 @@ em {
 @media(max-width:760px) { .profile-hero { grid-template-columns:1fr; gap:24px; padding-block:44px 38px; } .profile-hero .portrait-stage { justify-self:start; width:150px; grid-row:1; } .profile-hero h1 { font-size:clamp(48px,10vw,76px); margin-block:14px; } .profile-hero .hero-bio { font-size:15px; } .profile-hero .hero-statement { font-size:21px; } .mobile-menu .nav-about { font-size:inherit; } }
 @media(max-width:480px) { .profile-facts { grid-template-columns:1fr; } .profile-dialog-identity img { width:48px; height:48px; } .profile-dialog-identity { gap:10px; } }
 
-/* Alternating full-width sections, using the existing theme palette. */
-.section-band { background:var(--bg); border:0; }
-.band-work, .band-research, .band-contact { background:var(--soft); }
-.band-hero, .band-experience, .band-writing { background:var(--bg); }
+
+/* Three continuous floors, with restrained textures and unified typography. */
+.section-band{border:0;background-color:var(--floor);background-image:var(--texture);background-size:var(--texture-size);background-position:top center}
+.band-hero,.band-work{--floor:#101114;--texture:radial-gradient(ellipse at 80% 0%,#9aa9c909,transparent 65%);--texture-size:100% 700px;background-repeat:no-repeat}
+.band-experience,.band-research{--floor:#171b20;--texture:radial-gradient(circle,#8fa3b018 .65px,transparent .85px);--texture-size:20px 20px}
+.band-writing,.band-contact{--floor:#1d1c20;--texture:repeating-linear-gradient(125deg,transparent 0 16px,#d6c7bb06 16px 17px);--texture-size:auto}
+:root[data-theme=light] .band-hero,:root[data-theme=light] .band-work{--floor:#f2f0eb;--texture:radial-gradient(ellipse at 80% 0%,#b1a48b12,transparent 65%)}
+:root[data-theme=light] .band-experience,:root[data-theme=light] .band-research{--floor:#e8eeec;--texture:radial-gradient(circle,#526b671b .65px,transparent .85px)}
+:root[data-theme=light] .band-writing,:root[data-theme=light] .band-contact{--floor:#eae5df;--texture:repeating-linear-gradient(125deg,transparent 0 16px,#84766b09 16px 17px)}
+/* Keep transitions within each floor close, with extra space at chapter boundaries. */
+.band-hero .hero{padding-bottom:clamp(40px,5vw,75px)}
+.band-work .section,.band-research .section,.band-contact .contact{padding-top:clamp(44px,6vw,88px)}
