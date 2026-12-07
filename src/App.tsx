@@ -61,6 +61,7 @@ function PortfolioHome() {
     <div id="top">
       <main>
         <div className="section-band floor-one">
+        <div className="landing-profile">
         <section className="hero shell profile-hero" id="about">
           <motion.div
             className="hero-main"
@@ -74,7 +75,7 @@ function PortfolioHome() {
               Exploring how intelligent systems
               <br className="desktop-break" /> <em>learn, imagine, and act.</em>
             </p>
-            <p className="hero-bio">Computer Science student at the University of Southern Mississippi, building machine learning systems and exploring world models and embodied AI.</p>
+            <p className="hero-bio">I build machine learning systems and study world models for embodied AI.</p>
             <div className="hero-actions">
               <a className="primary-btn" href="#work">
                 Explore my work <ArrowDown size={16} />
@@ -110,10 +111,11 @@ function PortfolioHome() {
               alt="Bhargav Chataut" fetchPriority="high" decoding="async" />
           </div>
         </section>
-        <section id="about-details" className="section shell about-inline">
-          <SectionHeading title="About me" />
+        <section id="about-details" className="shell landing-about" aria-labelledby="landing-about-title">
+          <h2 id="landing-about-title">About me</h2>
           <AboutDetails />
         </section>
+        </div>
         <section className="section shell" id="work">
           <SectionHeading title="Selected work" />
           <div className="projects-grid">

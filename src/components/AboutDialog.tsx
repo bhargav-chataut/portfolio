@@ -1,27 +1,29 @@
 import { GraduationCap, Code2, UsersRound, Heart } from 'lucide-react'
 
 const tools = ['Python', 'PyTorch', 'scikit-learn', 'FastAPI', 'React', 'TypeScript', 'SQL', 'Docker', 'Azure', 'Streamlit', 'OpenCV', 'Git']
+const hobbies = ['Chess', 'Basketball', 'Football', 'Trading', 'Poker', 'Anime']
 
 export function AboutDetails() {
   return (
-      <div className="about-inline-body">
-        <p>I’m a Computer Science student at the University of Southern Mississippi focused on machine learning, world models, and software engineering. I’m especially interested in how intelligent systems learn useful representations of the world and how those ideas translate into working systems.</p>
-        <p>I learn best by implementing ideas from first principles, testing them carefully, and documenting what I learn. My work spans deep learning, retrieval systems, computer vision, and full stack software, with an increasing focus on world model research and embodied AI.</p>
-        <div className="profile-facts">
-          <div><GraduationCap size={20} /><div><h3>Education</h3><p>Computer Science<br />University of Southern Mississippi</p></div></div>
-          <div><UsersRound size={20} /><div><h3>On campus</h3><p>F.L.I.G.H.T. Ambassador<br />Badminton Club Treasurer</p></div></div>
-        </div>
-        <div className="profile-interests">
-          <section className="profile-tools">
-            <h3><Code2 size={19} /> Tools I work with</h3>
-            <div className="profile-skills">{tools.map(skill => <span key={skill}>{skill}</span>)}</div>
-          </section>
-          <section className="profile-hobbies">
-            <h3><Heart size={19} /> Hobbies</h3>
-            <div className="profile-skills">{['Chess', 'Basketball', 'Football', 'Trading', 'Poker', 'Anime'].map(hobby => <span key={hobby}>{hobby}</span>)}</div>
-          </section>
-        </div>
-      </div>
-
+    <div className="landing-facts">
+      <section className="landing-fact">
+        <h3><GraduationCap size={19} aria-hidden="true" /> Education</h3>
+        <p className="fact-primary">Computer Science</p>
+        <p>University of Southern Mississippi</p>
+      </section>
+      <section className="landing-fact">
+        <h3><UsersRound size={19} aria-hidden="true" /> On campus</h3>
+        <p>F.L.I.G.H.T. Ambassador</p>
+        <p>Badminton Club Treasurer</p>
+      </section>
+      <section className="landing-fact">
+        <h3><Code2 size={19} aria-hidden="true" /> Tools</h3>
+        <div className="landing-tags">{tools.map(tool => <span key={tool}>{tool}</span>)}</div>
+      </section>
+      <section className="landing-fact">
+        <h3><Heart size={19} aria-hidden="true" /> Hobbies</h3>
+        <div className="landing-tags">{hobbies.map(hobby => <span key={hobby}>{hobby}</span>)}</div>
+      </section>
+    </div>
   )
 }
