@@ -1462,3 +1462,10 @@ body{background-color:var(--bg);background-image:var(--site-texture);background-
 .about-inline-body .profile-tools{grid-column:2;grid-row:2;margin:0;padding:0;border:0}
 @media(max-width:760px){.about-inline-body{grid-template-columns:1fr;gap:18px}.about-inline-body .profile-facts,.about-inline-body .profile-tools{grid-column:1;grid-row:auto}.about-inline-body .profile-facts{padding-top:12px}}
 @media(max-width:480px){.about-inline-body .profile-facts{grid-template-columns:1fr}}
+
+.about-inline-body .profile-interests{grid-column:2;grid-row:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.about-inline-body .profile-interests .profile-tools{grid-column:auto;grid-row:auto}
+.profile-hobbies h3{display:flex;align-items:center;gap:10px;font-size:16px;margin:0 0 6px}
+.profile-hobbies svg{color:var(--blue);flex-shrink:0}
+@media(max-width:760px){.about-inline-body .profile-interests{grid-column:1;grid-row:auto}}
+@media(max-width:480px){.about-inline-body .profile-interests{grid-template-columns:1fr}}

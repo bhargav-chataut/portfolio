@@ -1,4 +1,4 @@
-import { GraduationCap, Code2, UsersRound } from 'lucide-react'
+import { GraduationCap, Code2, UsersRound, Heart } from 'lucide-react'
 
 const tools = ['Python', 'PyTorch', 'scikit-learn', 'FastAPI', 'React', 'TypeScript', 'SQL', 'Docker', 'Azure', 'Streamlit', 'OpenCV', 'Git']
 
@@ -11,14 +11,16 @@ export function AboutDetails() {
           <div><GraduationCap size={20} /><div><h3>Education</h3><p>Computer Science<br />University of Southern Mississippi</p></div></div>
           <div><UsersRound size={20} /><div><h3>On campus</h3><p>F.L.I.G.H.T. Ambassador<br />Badminton Club Treasurer</p></div></div>
         </div>
-        <section className="profile-hobbies">
-          <h3>Hobbies</h3>
-          <div className="profile-skills">{['Chess', 'Basketball', 'Trading', 'Anime'].map(hobby => <span key={hobby}>{hobby}</span>)}</div>
-        </section>
-        <section className="profile-tools">
-          <h3><Code2 size={19} /> Tools I work with</h3>
-          <div className="profile-skills">{tools.map(skill => <span key={skill}>{skill}</span>)}</div>
-        </section>
+        <div className="profile-interests">
+          <section className="profile-tools">
+            <h3><Code2 size={19} /> Tools I work with</h3>
+            <div className="profile-skills">{tools.map(skill => <span key={skill}>{skill}</span>)}</div>
+          </section>
+          <section className="profile-hobbies">
+            <h3><Heart size={19} /> Hobbies</h3>
+            <div className="profile-skills">{['Chess', 'Basketball', 'Trading', 'Anime'].map(hobby => <span key={hobby}>{hobby}</span>)}</div>
+          </section>
+        </div>
       </div>
 
   )
