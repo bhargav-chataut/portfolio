@@ -1456,3 +1456,13 @@ em {
 .floor-one #work,.floor-two #research,.floor-three .contact{padding-top:clamp(44px,6vw,88px)}
 .section-band>section{background:transparent}
 #top{background:var(--floor-three)}
+
+/* Expanded profile details belong to the hero, not a modal. */
+.about-inline[hidden]{display:none}
+.about-inline{padding-bottom:clamp(26px,4vw,48px)}
+.about-inline-body{max-width:1118px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px 44px}
+.about-inline-body>p{font-size:15px;line-height:1.8;color:var(--muted);margin:0;grid-column:1}
+.about-inline-body .profile-facts{grid-column:2;grid-row:1;grid-template-columns:1fr 1fr;margin:0;padding:0;border:0}
+.about-inline-body .profile-tools{grid-column:2;grid-row:2;margin:0;padding:0;border:0}
+@media(max-width:760px){.about-inline-body{grid-template-columns:1fr;gap:18px}.about-inline-body .profile-facts,.about-inline-body .profile-tools{grid-column:1;grid-row:auto}.about-inline-body .profile-facts{padding-top:12px}}
+@media(max-width:480px){.about-inline-body .profile-facts{grid-template-columns:1fr}}

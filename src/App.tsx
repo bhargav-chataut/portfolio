@@ -10,7 +10,7 @@ import {
 import { MotionConfig, motion } from 'framer-motion'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { Research } from './components/Research'
-import { AboutDialog } from './components/AboutDialog'
+import { AboutDetails } from './components/AboutDialog'
 import { articles, articleDate, articleHref } from './data/articles'
 import ResumeViewer from './components/resume/ResumeViewer'
 import './components/reader.css'
@@ -28,9 +28,15 @@ import { liveProjects, liveWriting } from './data/liveContent'
 const GITHUB_USER = 'bhargav-chataut'
 const MEDIUM_USER = 'bhargavchataut101'
 
-function PortfolioHome({ onAbout }: { onAbout: () => void }) {
+function PortfolioHome() {
+  const [aboutOpen, setAboutOpen] = useState(() => location.hash === '#about-details')
   const [labOpen, setLabOpen] = useState(false)
   const [archiveOpen, setArchiveOpen] = useState(false)
+  useEffect(() => {
+    const showAbout = () => { if (location.hash === '#about-details') setAboutOpen(true) }
+    window.addEventListener('hashchange', showAbout)
+    return () => window.removeEventListener('hashchange', showAbout)
+  }, [])
   const displayProjects = projects.map((project) => {
     const synced = (
       liveProjects as readonly { href: string; live?: string; demo?: string }[]
@@ -80,8 +86,8 @@ function PortfolioHome({ onAbout }: { onAbout: () => void }) {
               <a className="primary-btn" href="#work">
                 Explore my work <ArrowDown size={16} />
               </a>
-              <button className="text-btn hero-about-button" type="button" onClick={onAbout} aria-haspopup="dialog">
-                <UserRound size={16} /> More about me <ArrowUpRight size={14} />
+              <button className="text-btn hero-about-button" type="button" onClick={() => setAboutOpen(v => !v)} aria-expanded={aboutOpen} aria-controls="about-details">
+                <UserRound size={16} /> {aboutOpen ? 'Show less' : 'More about me'} <ArrowDown size={14} className={aboutOpen ? 'archive-arrow open' : 'archive-arrow'} />
               </button>
             </div>
             <div className="hero-socials">
@@ -114,6 +120,9 @@ function PortfolioHome({ onAbout }: { onAbout: () => void }) {
               alt="Bhargav Chataut" fetchPriority="high" decoding="async" />
           </div>
         </section>
+        <div id="about-details" className="shell about-inline" hidden={!aboutOpen}>
+          {aboutOpen && <AboutDetails />}
+        </div>
         <section className="section shell" id="work">
           <SectionHeading title="Selected work" />
           <div className="projects-grid">
@@ -264,7 +273,6 @@ function PortfolioHome({ onAbout }: { onAbout: () => void }) {
 export default function App() {
   const [hash, setHash] = useState(() => location.hash)
   const [resumeOpen, setResumeOpen] = useState(false)
-  const [aboutOpen, setAboutOpen] = useState(false)
   useEffect(() => {
     const update = () => setHash(location.hash)
     window.addEventListener('hashchange', update)
@@ -273,7 +281,7 @@ export default function App() {
   const route = hash.match(/^#\/writing\/([^/]+)(?:\/([^/]+))?$/)
   return (
     <MotionConfig reducedMotion="user">
-      <Nav onResume={() => setResumeOpen(true)} onAbout={() => setAboutOpen(true)} />
+      <Nav onResume={() => setResumeOpen(true)} />
       <Suspense
         fallback={
           <main className="shell reader-missing" role="status">
@@ -284,11 +292,10 @@ export default function App() {
         {route ? (
           <ArticleReader slug={route[1]} section={route[2]} />
         ) : (
-          <PortfolioHome onAbout={() => setAboutOpen(true)} />
+          <PortfolioHome />
         )}
       </Suspense>
       {resumeOpen && <ResumeViewer onClose={() => setResumeOpen(false)} />}
-      {aboutOpen && <AboutDialog onClose={() => setAboutOpen(false)} />}
     </MotionConfig>
   )
 }

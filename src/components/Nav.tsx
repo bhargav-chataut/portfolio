@@ -2,11 +2,12 @@ import { Download, Eye, Menu, Moon, Sun, X } from 'lucide-react'
 import { resumeUrl } from './resume/ResumeViewer'
 import { useEffect, useState } from 'react'
 const links = [
+  { href: 'about', label: 'About' },
   { href: 'work', label: 'Projects' },
   { href: 'research', label: 'Research' },
   { href: 'writing', label: 'Writing' },
 ]
-export function Nav({ onResume, onAbout }: { onResume: () => void; onAbout: () => void }) {
+export function Nav({ onResume }: { onResume: () => void }) {
   const [open, setOpen] = useState(false)
   const [theme, setTheme] = useState(() => {
     try {
@@ -37,7 +38,6 @@ export function Nav({ onResume, onAbout }: { onResume: () => void; onAbout: () =
           Bhargav Chataut<span className="brand-dot">.</span>
         </a>
         <div className="nav-links desktop-nav">
-          <button className="nav-about" onClick={onAbout} aria-haspopup="dialog">About</button>
           {links.map((link) => (
             <a key={link.href} href={`#${link.href}`}>
               {link.label}
@@ -71,7 +71,6 @@ export function Nav({ onResume, onAbout }: { onResume: () => void; onAbout: () =
       </nav>
       {open && (
         <div id="mobile-nav" className="mobile-menu shell">
-          <button className="nav-about" onClick={onAbout} aria-haspopup="dialog">About</button>
           {links.map((link) => (
             <a
               key={link.href}
