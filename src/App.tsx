@@ -71,11 +71,8 @@ function PortfolioHome() {
           >
             <p className="eyebrow">AI/ML Engineer</p>
             <h1>Bhargav Chataut</h1>
-            <p className="hero-statement">
-              Exploring how intelligent systems
-              <br className="desktop-break" /> <em>learn, imagine, and act.</em>
-            </p>
-            <p className="hero-bio">I build machine learning systems and study world models for embodied AI.</p>
+            <p className="hero-bio">I build machine learning systems and study world models for embodied AI. I’m especially interested in how intelligent systems learn useful representations of the world and how those ideas translate into working systems.</p>
+            <p className="hero-bio">I learn best by implementing ideas from first principles, testing them carefully, and documenting what I learn.</p>
             <div className="hero-actions">
               <a className="primary-btn" href="#work">
                 Explore my work <ArrowDown size={16} />
@@ -111,8 +108,7 @@ function PortfolioHome() {
               alt="Bhargav Chataut" fetchPriority="high" decoding="async" />
           </div>
         </section>
-        <section id="about-details" className="shell landing-about" aria-labelledby="landing-about-title">
-          <h2 id="landing-about-title">About me</h2>
+        <section id="about-details" className="shell landing-about" aria-label="About me">
           <AboutDetails />
         </section>
         </div>
