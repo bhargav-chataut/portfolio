@@ -4,12 +4,22 @@ import type { Project } from '../components/ProjectCard'
 // Repository sync may supplement links, but never replaces this presentation.
 export const projects: Project[] = [
   {
+    name: 'Pong — World Model Lab',
+    repo: 'Pong',
+    blurb: 'Compared six reinforcement learning and planning policies in controlled Pong experiments across 100 training seeds and 1,600 held-out attempts per policy. With 48 observed moves, imagined practice caught 182 balls versus 127 with replay; learned MPC caught 77.8%, rising to 82.0% with one targeted boundary-practice round.',
+    href: 'https://github.com/WorldModelLab/Pong',
+    live: 'https://worldmodellab.github.io/Pong/',
+    image: 'https://worldmodellab.github.io/Pong/media/replay.gif',
+    imageAlt: 'Original synchronized Pong replay comparing six policies on the same ball trajectory',
+    caption: 'Original six-policy replay · World Model Lab',
+    status: 'Completed December 2026. Reproducible benchmarks, recorded replays and interactive results.',
+  },
+  {
     name: 'World Models',
     repo: 'world_model_2018',
     blurb:
       'Completed independent adaptation of Ha & Schmidhuber’s World Models (2018). Benchmarked VAE/MDN-RNN forecasts and learned-memory control on 12 held-out CarRacing tracks: 406.1 vs. 226.2 mean return with vision alone, and 40% lower ten-step latent error than persistence on moving drives.',
     href: 'https://github.com/bhargav-chataut/world_model_2018',
-    live: `${import.meta.env.BASE_URL}wm2018/`,
     image: 'projects/world-models-reconstructions.png',
     imageAlt:
       'Eight original CarRacing frames and their VAE reconstructions from the World Models repository',
@@ -105,7 +115,7 @@ export const experience = [
     org: 'Independent Research',
     role: 'World Models Researcher',
     period: '2026 - Present',
-    text: 'Design and evaluate experiments in predictive representation learning and embodied AI. Completed a CarRacing world-model study comparing latent forecasts, learned memory, and control baselines on held-out tracks; published code, checkpoints, and experimental findings.',
+    text: 'Design and evaluate experiments in predictive representation learning and embodied AI. Completed a CarRacing world-model study and a controlled World Model Lab Pong benchmark comparing model-free RL, model-based RL, and learned planning; published experimental results and reproducible code.',
   },
   {
     org: 'University of Southern Mississippi',
