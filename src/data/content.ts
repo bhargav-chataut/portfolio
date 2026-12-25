@@ -7,8 +7,9 @@ export const projects: Project[] = [
     name: 'World Models',
     repo: 'world_model_2018',
     blurb:
-      'Reimplementing Ha & Schmidhuber’s World Models (2018) in CarRacing. The VAE learns compact visual representations and has been implemented and evaluated; the MDN-RNN dynamics model and controller are the next stages.',
+      'Completed independent adaptation of Ha & Schmidhuber’s World Models (2018). Benchmarked VAE/MDN-RNN forecasts and learned-memory control on 12 held-out CarRacing tracks: 406.1 vs. 226.2 mean return with vision alone, and 40% lower ten-step latent error than persistence on moving drives.',
     href: 'https://github.com/bhargav-chataut/world_model_2018',
+    live: `${import.meta.env.BASE_URL}wm2018/`,
     image: 'projects/world-models-reconstructions.png',
     imageAlt:
       'Eight original CarRacing frames and their VAE reconstructions from the World Models repository',
@@ -18,7 +19,7 @@ export const projects: Project[] = [
       'PCA visualization of the VAE’s learned latent representations',
     secondaryCaption: 'Learned latent space, projected with PCA',
     status:
-      'VAE implemented and evaluated. MDN-RNN dynamics, the controller, and multi-step predictions are the next stages.',
+      'Completed December 2026. Published checkpoints, source data, evaluation protocol and limitations.',
   },
   {
     name: 'PortPower AI',
@@ -100,6 +101,18 @@ export const writing = [
 ]
 
 export const experience = [
+  {
+    org: 'Independent Research',
+    role: 'World Models Researcher',
+    period: '2026 - Present',
+    text: 'Design and evaluate experiments in predictive representation learning and embodied AI. Completed a CarRacing world-model study comparing latent forecasts, learned memory, and control baselines on held-out tracks; published code, checkpoints, and experimental findings.',
+  },
+  {
+    org: 'University of Southern Mississippi',
+    role: 'Incoming Undergraduate Researcher',
+    period: 'Spring 2027 (planned)',
+    text: 'Preparing supervised research with Dr. Zhaoxian Zhou on action-conditioned predictive models for embodied agents, with emphasis on physical dynamics, reliability, and adaptation. Formal research is planned to begin after winter break.',
+  },
   {
     org: 'CodePath × Anthropic',
     role: 'AI Fellow',
