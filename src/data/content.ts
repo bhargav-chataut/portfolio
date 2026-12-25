@@ -112,12 +112,6 @@ export const writing = [
 
 export const experience = [
   {
-    org: 'Independent Research',
-    role: 'World Models Researcher',
-    period: '2026 - Present',
-    text: 'Design and evaluate experiments in predictive representation learning and embodied AI. Completed a CarRacing world-model study and a controlled World Model Lab Pong benchmark comparing model-free RL, model-based RL, and learned planning; published experimental results and reproducible code.',
-  },
-  {
     org: 'University of Southern Mississippi',
     role: 'Incoming Undergraduate Researcher',
     period: 'Spring 2027 (planned)',
