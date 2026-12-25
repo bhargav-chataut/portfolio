@@ -112,12 +112,6 @@ export const writing = [
 
 export const experience = [
   {
-    org: 'University of Southern Mississippi',
-    role: 'Incoming Undergraduate Researcher',
-    period: 'Spring 2027',
-    text: 'Preparing supervised research with Dr. Zhaoxian Zhou on action-conditioned predictive models for embodied agents, with emphasis on physical dynamics, reliability, and adaptation.',
-  },
-  {
     org: 'CodePath × Anthropic',
     role: 'AI Fellow',
     period: 'Jun 2026 - Aug 2026',
