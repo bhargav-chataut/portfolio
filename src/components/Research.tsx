@@ -28,8 +28,14 @@ export function Research({ onOpenLab }: { onOpenLab: () => void }) {
             when learned predictions are useful for decisions and when agents
             need new observations to adapt.
           </p>
-          <a className="inline-link" href={`${import.meta.env.BASE_URL}wm2018/`}>
-            Explore the experiment <ArrowUpRight size={15} />
+          <p>
+            At World Model Lab, my Pong benchmark compares six policies under
+            controlled practice budgets, including replay, imagined experience,
+            and model predictive control. With 48 observed moves, imagination
+            yielded 55 additional catches over replay across 1,600 attempts.
+          </p>
+          <a className="inline-link" href="https://worldmodellab.github.io/Pong/" target="_blank" rel="noreferrer">
+            Explore the Pong experiment <ArrowUpRight size={15} />
           </a>
         </div>
         <div className="quick-lab-card">
