@@ -114,8 +114,8 @@ export const experience = [
   {
     org: 'University of Southern Mississippi',
     role: 'Incoming Undergraduate Researcher',
-    period: 'Spring 2027 (planned)',
-    text: 'Preparing supervised research with Dr. Zhaoxian Zhou on action-conditioned predictive models for embodied agents, with emphasis on physical dynamics, reliability, and adaptation. Formal research is planned to begin after winter break.',
+    period: 'Spring 2027',
+    text: 'Preparing supervised research with Dr. Zhaoxian Zhou on action-conditioned predictive models for embodied agents, with emphasis on physical dynamics, reliability, and adaptation.',
   },
   {
     org: 'CodePath × Anthropic',
