@@ -15,15 +15,21 @@ export function Research({ onOpenLab }: { onOpenLab: () => void }) {
             and decision making in autonomous agents.
           </p>
           <p>
-            I’m currently reimplementing Ha &amp; Schmidhuber’s{' '}
+            I completed an independent adaptation of Ha &amp; Schmidhuber’s{' '}
             <a href="https://arxiv.org/abs/1803.10122" target="_blank" rel="noreferrer">
               World Models (2018)
             </a>{' '}
-            from scratch, with a working VAE and ongoing work toward the dynamics
-            model and controller.
+            using CarRacing-v3. The study compares learned forecasts and control
+            baselines on 12 held-out tracks, including where prediction fails
+            to capture action-dependent dynamics.
           </p>
-          <a className="inline-link" href="https://github.com/bhargav-chataut/world_model_2018" target="_blank" rel="noreferrer">
-            View implementation <ArrowUpRight size={15} />
+          <p>
+            My next direction is reliable physical intelligence: understanding
+            when learned predictions are useful for decisions and when agents
+            need new observations to adapt.
+          </p>
+          <a className="inline-link" href={`${import.meta.env.BASE_URL}wm2018/`}>
+            Explore the experiment <ArrowUpRight size={15} />
           </a>
         </div>
         <div className="quick-lab-card">
