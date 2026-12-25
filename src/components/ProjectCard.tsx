@@ -29,7 +29,7 @@ function videoId(url?: string) {
 export function ProjectCard({ project }: { project: Project }) {
   const [playing, setPlaying] = useState(false)
   const id = videoId(project.demo)
-  const src = `${import.meta.env.BASE_URL}${project.image}`
+  const src = /^https:\/\//.test(project.image) ? project.image : `${import.meta.env.BASE_URL}${project.image}`
   return (
     <article className="project-card project-compact curated-card" aria-labelledby={`project-${project.repo}`}>
       <figure className="project-figure">
